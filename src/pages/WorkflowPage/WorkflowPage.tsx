@@ -232,7 +232,7 @@ export const WorkflowPage: React.FC = () => {
   return (
     <main className="workflow-page" id="main-content">
       <SEOHead
-        title="Workflow — How Tekmora Works"
+        title="How Tekmora Runs Software Projects | Tekmora"
         description="How Tekmora Solutions runs software projects: discovery, scope, build, test, handover, source-code ownership, and support after launch."
         canonical="https://www.tekmorasolution.com/workflow"
       />

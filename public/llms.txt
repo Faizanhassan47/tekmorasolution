@@ -1,6 +1,6 @@
 # Tekmora Solutions
 
-> Tekmora Solutions is a software development company that designs and builds custom software, web applications, mobile apps, SaaS products, ERP-style operations systems, warehouse software, business dashboards, WordPress sites, and Shopify stores for businesses.
+> Tekmora Solutions is a software development company that designs and builds custom software, web applications, mobile apps, SaaS products, operations systems, warehouse software, business dashboards, WordPress sites, and Shopify stores for businesses.
 
 ## Preferred name
 Tekmora Solutions (also known as Tekmora)
@@ -67,7 +67,8 @@ No. Tekmora also improves existing systems with new features, workflows, integra
 - SaaS product development: https://www.tekmorasolution.com/services/saas-engineering-modernization
 - WordPress development: https://www.tekmorasolution.com/services/wordpress-development
 - Shopify development: https://www.tekmorasolution.com/services/shopify-development
-- Integrations and software engineering: https://www.tekmorasolution.com/services/performance-scaling-cloud-devops
+- Integrations and software engineering: https://www.tekmorasolution.com/services/integrations-software-engineering
+- Insights RSS: https://www.tekmorasolution.com/rss.xml
 - All services: https://www.tekmorasolution.com/services
 
 ## About
@@ -82,6 +83,14 @@ No. Tekmora also improves existing systems with new features, workflows, integra
 - Workflow / how we work: https://www.tekmorasolution.com/workflow
 
 ## Useful articles
+- How warehouse teams can cut repeated data entry during receiving: https://www.tekmorasolution.com/insights/cut-repeated-data-entry-warehouse-receiving
+- What an operations dashboard should show every morning: https://www.tekmorasolution.com/insights/what-an-operations-dashboard-should-show-every-morning
+- How to plan an inventory workflow before building custom software: https://www.tekmorasolution.com/insights/plan-inventory-workflow-before-building-custom-software
+- Offline mobile apps for field-service teams: https://www.tekmorasolution.com/insights/offline-mobile-apps-for-field-service-teams
+- When a spreadsheet stops being enough for daily operations: https://www.tekmorasolution.com/insights/when-a-spreadsheet-stops-being-enough-for-daily-operations
+- How to scope a SaaS MVP without overbuilding: https://www.tekmorasolution.com/insights/how-to-scope-a-saas-mvp-without-overbuilding
+- Connecting orders, payments, and stock across separate business tools: https://www.tekmorasolution.com/insights/connecting-orders-payments-and-stock-across-business-tools
+- What to ask a software team before starting an internal tool project: https://www.tekmorasolution.com/insights/what-to-ask-a-software-team-before-building-an-internal-tool
 - How to evaluate a software company without public reviews: https://www.tekmorasolution.com/insights/how-to-evaluate-a-software-company-without-public-reviews
 - Custom software vs off-the-shelf: https://www.tekmorasolution.com/insights/custom-software-vs-off-the-shelf
 - What it takes to build a SaaS MVP: https://www.tekmorasolution.com/insights/what-it-takes-to-build-a-saas-mvp

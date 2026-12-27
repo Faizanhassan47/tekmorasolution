@@ -58,7 +58,7 @@ export const WorkPage: React.FC = () => {
   return (
     <main className="work-page" id="main-content">
       <SEOHead
-        title="Software Projects & Case Studies Tekmora"
+        title="Software Projects & Case Studies | Tekmora"
         description="Browse software projects from Tekmora Solutions, including the problems they address, features developed, and technical decisions involved."
         canonical="https://www.tekmorasolution.com/work"
       />
@@ -69,10 +69,10 @@ export const WorkPage: React.FC = () => {
             <p className="studio-kicker">Projects</p>
             <h1>Software projects and selected work</h1>
             <p className="studio-lead">
-              A look at software projects, the requirements behind them, and the development work involved. Each case study explains the system, its functionality, and the decisions that shaped the implementation.
+              Case studies covering the problem, the software that was built, and the decisions behind each implementation.
             </p>
             <p className="studio-lead work-kind-note">
-              Entries are labeled as client projects, internal products, demonstration work, or selected work so the portfolio stays clear about what each item represents.
+              Each entry is labeled as a client project, internal product, demonstration, or selected work.
             </p>
           </Reveal>
           <div className="filter-pills" role="tablist" aria-label="Project filters">
@@ -128,8 +128,8 @@ export const WorkPage: React.FC = () => {
 
           <div className="work-glow">
             <div>
-              <h2>Tell us what youre planning.</h2>
-              <p>Whether youre starting a new product or improving an existing one, share what you need.</p>
+              <h2>Tell us what you’re planning.</h2>
+              <p>Whether you’re starting a new product or improving an existing one, share what you need.</p>
             </div>
             <Link to="/contact" className="studio-btn">Discuss Your Project <ArrowRight size={16} /></Link>
           </div>

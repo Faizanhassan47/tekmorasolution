@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Tekmora Solutions Insights</title>
+    <link>https://www.tekmorasolution.com/insights</link>
+    <description>Practical notes on warehouse software, operations dashboards, architecture, and custom business systems.</description>
+    <language>en-us</language>
+    <item>
+      <title>How Warehouse Teams Can Cut Repeated Data Entry During Receiving</title>
+      <link>https://www.tekmorasolution.com/insights/cut-repeated-data-entry-warehouse-receiving</link>
+      <guid>https://www.tekmorasolution.com/insights/cut-repeated-data-entry-warehouse-receiving</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Practical steps for warehouse teams to stop retyping delivery notes by hand, match purchase orders faster, and fix receiving errors at the dock.</description>
+    </item>
+    <item>
+      <title>What an Operations Dashboard Should Show Every Morning</title>
+      <link>https://www.tekmorasolution.com/insights/what-an-operations-dashboard-should-show-every-morning</link>
+      <guid>https://www.tekmorasolution.com/insights/what-an-operations-dashboard-should-show-every-morning</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Learn which daily metrics, blockers, and exceptions belong on an operations dashboard so managers can act faster without chasing spreadsheets.</description>
+    </item>
+    <item>
+      <title>How to Plan an Inventory Workflow Before Building Custom Software</title>
+      <link>https://www.tekmorasolution.com/insights/plan-inventory-workflow-before-building-custom-software</link>
+      <guid>https://www.tekmorasolution.com/insights/plan-inventory-workflow-before-building-custom-software</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical checklist for mapping stock counts, transfers, approvals, and user roles before you build custom inventory management software.</description>
+    </item>
+    <item>
+      <title>Offline Mobile Apps for Field-Service Teams: What to Decide First</title>
+      <link>https://www.tekmorasolution.com/insights/offline-mobile-apps-for-field-service-teams</link>
+      <guid>https://www.tekmorasolution.com/insights/offline-mobile-apps-for-field-service-teams</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Key decisions for operations leads planning an offline mobile app for field technicians, covering sync rules, photos, job forms, and conflicts.</description>
+    </item>
+    <item>
+      <title>When a Spreadsheet Stops Being Enough for Daily Operations</title>
+      <link>https://www.tekmorasolution.com/insights/when-a-spreadsheet-stops-being-enough-for-daily-operations</link>
+      <guid>https://www.tekmorasolution.com/insights/when-a-spreadsheet-stops-being-enough-for-daily-operations</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Spot the clear warning signs that shared spreadsheets are slowing down daily operations, and learn how to move to a focused internal tool safely.</description>
+    </item>
+    <item>
+      <title>How to Scope a SaaS MVP Without Overbuilding</title>
+      <link>https://www.tekmorasolution.com/insights/how-to-scope-a-saas-mvp-without-overbuilding</link>
+      <guid>https://www.tekmorasolution.com/insights/how-to-scope-a-saas-mvp-without-overbuilding</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A practical guide for founders and product leads to scope a usable SaaS MVP, prioritize core workflows, and avoid costly features too early.</description>
+    </item>
+    <item>
+      <title>Connecting Orders, Payments, and Stock Across Separate Business Tools</title>
+      <link>https://www.tekmorasolution.com/insights/connecting-orders-payments-and-stock-across-business-tools</link>
+      <guid>https://www.tekmorasolution.com/insights/connecting-orders-payments-and-stock-across-business-tools</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A plain-English guide to connecting orders, payment gateways, and stock levels across separate business tools without manual copy-paste work.</description>
+    </item>
+    <item>
+      <title>What to Ask a Software Team Before Starting an Internal Tool Project</title>
+      <link>https://www.tekmorasolution.com/insights/what-to-ask-a-software-team-before-building-an-internal-tool</link>
+      <guid>https://www.tekmorasolution.com/insights/what-to-ask-a-software-team-before-building-an-internal-tool</guid>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Essential questions operations leaders should ask a software development team about scope, data ownership, rollout, and support before kickoff.</description>
+    </item>
+    <item>
+      <title>Custom Software vs. Off-the-Shelf Software: When Should a Business Build Its Own System?</title>
+      <link>https://www.tekmorasolution.com/insights/custom-software-vs-off-the-shelf</link>
+      <guid>https://www.tekmorasolution.com/insights/custom-software-vs-off-the-shelf</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How to decide whether an off-the-shelf product is enough, or whether your workflow, data, and constraints justify custom software development.</description>
+    </item>
+    <item>
+      <title>SaaS MVP Checklist: What It Takes to Launch a Usable Product</title>
+      <link>https://www.tekmorasolution.com/insights/what-it-takes-to-build-a-saas-mvp</link>
+      <guid>https://www.tekmorasolution.com/insights/what-it-takes-to-build-a-saas-mvp</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+      <description>SaaS MVP checklist covering accounts, permissions, admin tools, and the delivery work needed to launch without overbuilding.</description>
+    </item>
+    <item>
+      <title>How to Plan a Business Dashboard or Internal Management System</title>
+      <link>https://www.tekmorasolution.com/insights/how-to-plan-a-business-dashboard</link>
+      <guid>https://www.tekmorasolution.com/insights/how-to-plan-a-business-dashboard</guid>
+      <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
+      <description>How to define users, decisions, data sources, and permissions before building an internal dashboard or management system for daily operations.</description>
+    </item>
+    <item>
+      <title>Warehouse GRN Automation: Cut Repetitive Receiving Data Entry</title>
+      <link>https://www.tekmorasolution.com/insights/how-warehouse-grn-automation-reduces-repetitive-data-entry</link>
+      <guid>https://www.tekmorasolution.com/insights/how-warehouse-grn-automation-reduces-repetitive-data-entry</guid>
+      <pubDate>Sun, 02 Jun 2024 00:00:00 GMT</pubDate>
+      <description>How extracting vendor delivery notes into structured line items can reduce repetitive receiving work and support controlled purchase-order reconciliation.</description>
+    </item>
+    <item>
+      <title>React Native Versus Separate Native Applications for Business Operations</title>
+      <link>https://www.tekmorasolution.com/insights/react-native-versus-separate-native-applications</link>
+      <guid>https://www.tekmorasolution.com/insights/react-native-versus-separate-native-applications</guid>
+      <pubDate>Fri, 19 Apr 2024 00:00:00 GMT</pubDate>
+      <description>A pragmatic architectural comparison of React Native versus native iOS and Android development for business, field-service, and consumer mobile tools.</description>
+    </item>
+    <item>
+      <title>Designing Role-Based Permissions for Enterprise Software</title>
+      <link>https://www.tekmorasolution.com/insights/designing-role-based-permissions-for-enterprise-software</link>
+      <guid>https://www.tekmorasolution.com/insights/designing-role-based-permissions-for-enterprise-software</guid>
+      <pubDate>Thu, 28 Mar 2024 00:00:00 GMT</pubDate>
+      <description>A guide to designing scalable, secure, and maintainable authorization layers for complex multi-department organizations.</description>
+    </item>
+    <item>
+      <title>How to Build a Dashboard from SQL Server Data</title>
+      <link>https://www.tekmorasolution.com/insights/building-operational-dashboards-with-sql-server-data</link>
+      <guid>https://www.tekmorasolution.com/insights/building-operational-dashboards-with-sql-server-data</guid>
+      <pubDate>Mon, 12 Feb 2024 00:00:00 GMT</pubDate>
+      <description>Practical patterns for SQL Server dashboards: read replicas, materialized views, and caching so plant and operations monitors stay fast.</description>
+    </item>
+    <item>
+      <title>Common Mistakes in Internal Business Software</title>
+      <link>https://www.tekmorasolution.com/insights/common-mistakes-in-internal-business-software</link>
+      <guid>https://www.tekmorasolution.com/insights/common-mistakes-in-internal-business-software</guid>
+      <pubDate>Thu, 25 Jan 2024 00:00:00 GMT</pubDate>
+      <description>Common design and workflow mistakes in internal business software, from extra clicks and cryptic errors to missing offline handling.</description>
+    </item>
+    <item>
+      <title>Preparing an Existing Workflow for Automation</title>
+      <link>https://www.tekmorasolution.com/insights/preparing-an-existing-workflow-for-automation</link>
+      <guid>https://www.tekmorasolution.com/insights/preparing-an-existing-workflow-for-automation</guid>
+      <pubDate>Sun, 10 Dec 2023 00:00:00 GMT</pubDate>
+      <description>How to audit a manual workflow, document exceptions, and define success measures before software automation work starts.</description>
+    </item>
+    <item>
+      <title>Planning Offline Workflows for Field-Service Applications</title>
+      <link>https://www.tekmorasolution.com/insights/planning-offline-workflows-for-field-service-applications</link>
+      <guid>https://www.tekmorasolution.com/insights/planning-offline-workflows-for-field-service-applications</guid>
+      <pubDate>Sat, 18 Nov 2023 00:00:00 GMT</pubDate>
+      <description>How field-service apps should store jobs offline, sync later, and resolve conflicts when technicians work without a reliable connection.</description>
+    </item>
+    <item>
+      <title>When a Company Needs Custom Software Instead of Another SaaS Subscription</title>
+      <link>https://www.tekmorasolution.com/insights/when-company-needs-custom-software-vs-saas</link>
+      <guid>https://www.tekmorasolution.com/insights/when-company-needs-custom-software-vs-saas</guid>
+      <pubDate>Thu, 05 Oct 2023 00:00:00 GMT</pubDate>
+      <description>When stacked SaaS subscriptions, duplicate data entry, and rigid workflows make another subscription a poor fit for daily operations.</description>
+    </item>
+    <item>
+      <title>How to Plan a Warehouse Management System</title>
+      <link>https://www.tekmorasolution.com/insights/how-to-plan-a-warehouse-management-system</link>
+      <guid>https://www.tekmorasolution.com/insights/how-to-plan-a-warehouse-management-system</guid>
+      <pubDate>Tue, 12 Sep 2023 00:00:00 GMT</pubDate>
+      <description>How to plan warehouse layout, receiving, inventory movement, picking, and hardware needs before building a warehouse management system.</description>
+    </item>
+    <item>
+      <title>SAP Business One Integrations: Connecting Operational Apps to SAP B1</title>
+      <link>https://www.tekmorasolution.com/insights/how-sap-business-one-integrations-connect-operational-applications</link>
+      <guid>https://www.tekmorasolution.com/insights/how-sap-business-one-integrations-connect-operational-applications</guid>
+      <pubDate>Tue, 14 May 2024 00:00:00 GMT</pubDate>
+      <description>How custom web and mobile apps connect to SAP Business One with Service Layer, DI API, and read-replica patterns without slowing the live ERP.</description>
+    </item>
+    <item>
+      <title>How to Evaluate a Software Company Without Public Reviews</title>
+      <link>https://www.tekmorasolution.com/insights/how-to-evaluate-a-software-company-without-public-reviews</link>
+      <guid>https://www.tekmorasolution.com/insights/how-to-evaluate-a-software-company-without-public-reviews</guid>
+      <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
+      <description>A buyer checklist for evaluating a software partner when public reviews are limited: case studies, technical decisions, ownership, and scope discipline.</description>
+    </item>
+  </channel>
+</rss>

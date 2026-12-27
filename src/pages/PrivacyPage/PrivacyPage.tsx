@@ -8,7 +8,7 @@ export const PrivacyPage: React.FC = () => {
   return (
     <main className="legal-page" id="main-content">
       <SEOHead
-        title="Privacy Policy | Tekmora"
+        title="Privacy Policy | Tekmora Solutions"
         description="Tekmora privacy policy and data governance practices. Learn how we handle client data, communications, and confidentiality."
         canonical="https://www.tekmorasolution.com/privacy"
       />
@@ -37,7 +37,7 @@ export const PrivacyPage: React.FC = () => {
           <div className="legal-content">
             <h2>1. Overview and Commitment to Confidentiality</h2>
             <p>
-              Tekmora Solution operates as an independent custom software engineering studio. We are strictly committed to safeguarding the proprietary technical information, business workflows, and contact details shared with us by prospective and active clients.
+              Tekmora Solutions operates as an independent custom software engineering studio. We are strictly committed to safeguarding the proprietary technical information, business workflows, and contact details shared with us by prospective and active clients.
             </p>
 
             <h2>2. Information We Collect</h2>

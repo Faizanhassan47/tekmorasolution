@@ -15,25 +15,14 @@ import './ServiceDetailPage.css';
 
 const RELATED_RESOURCES: Record<string, Array<{ to: string; label: string }>> = {
   'sap-business-one-integration': [
-    { to: '/services/sap-b1-integration', label: 'SAP B1 Service Layer & DI API automation' },
     { to: '/insights/how-sap-business-one-integrations-connect-operational-applications', label: 'How SAP Business One integrations connect operational apps' },
     { to: '/work/sap-b1-production-dashboard', label: 'SAP B1 production dashboard case study' },
     { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN + SAP commit case study' }
   ],
-  'sap-b1-integration': [
-    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
-    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN and SAP integration case study' }
-  ],
   'warehouse-management-systems': [
-    { to: '/services/erp-wms-development', label: 'ERP-connected warehouse execution' },
     { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
     { to: '/insights/how-to-plan-a-warehouse-management-system', label: 'How to plan a warehouse management system' },
     { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN automation case study' }
-  ],
-  'erp-wms-development': [
-    { to: '/services/warehouse-management-systems', label: 'Warehouse management & GRN automation' },
-    { to: '/services/sap-business-one-integration', label: 'SAP Business One operational integration' },
-    { to: '/work/warehouse-grn-automation', label: 'Warehouse GRN case study' }
   ],
   'erp-operations-software': [
     { to: '/services/custom-software-development', label: 'Custom software development for business workflows' },
@@ -70,7 +59,10 @@ const resolveService = (slug?: string): ServiceDetail | undefined => {
     return SERVICES_DATA.find(s => s.slug === 'ui-ux-product-design');
   }
   if (slug === 'product-engineering') {
-    return SERVICES_DATA.find(s => s.slug === 'performance-scaling-cloud-devops');
+    return SERVICES_DATA.find(s => s.slug === 'integrations-software-engineering');
+  }
+  if (slug === 'performance-scaling-cloud-devops') {
+    return SERVICES_DATA.find(s => s.slug === 'integrations-software-engineering');
   }
   if (slug === 'erp-software-development' || slug === 'erp-development' || slug === 'operations-software') {
     return SERVICES_DATA.find(s => s.slug === 'erp-operations-software');
@@ -86,6 +78,18 @@ const resolveService = (slug?: string): ServiceDetail | undefined => {
   }
   if (slug === 'shopify' || slug === 'shopify-store-development' || slug === 'ecommerce-shopify') {
     return SERVICES_DATA.find(s => s.slug === 'shopify-development');
+  }
+  if (slug === 'sap-b1-integration') {
+    return SERVICES_DATA.find(s => s.slug === 'sap-business-one-integration');
+  }
+  if (slug === 'web-development') {
+    return SERVICES_DATA.find(s => s.slug === 'web-application-development');
+  }
+  if (slug === 'api-integration') {
+    return SERVICES_DATA.find(s => s.slug === 'api-stripe-integrations');
+  }
+  if (slug === 'erp-wms-development') {
+    return SERVICES_DATA.find(s => s.slug === 'warehouse-management-systems');
   }
   return undefined;
 };
@@ -149,7 +153,7 @@ export const ServiceDetailPage: React.FC = () => {
   return (
     <main className="service-detail-page" id="main-content">
       <SEOHead
-        title={`${service.title} Tekmora Solutions`}
+        title={`${service.title} | Tekmora`}
         description={clipMetaDescription(service.shortDesc)}
         canonical={`https://www.tekmorasolution.com/services/${service.slug}`}
         type="service"

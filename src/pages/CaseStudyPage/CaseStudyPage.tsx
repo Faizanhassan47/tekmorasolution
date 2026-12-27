@@ -103,7 +103,7 @@ export const CaseStudyPage: React.FC = () => {
   return (
     <main className="case-page" id="main-content">
       <SEOHead
-        title={`${project.title} Case Study | Tekmora Solutions`}
+        title={`${project.title} | Tekmora`}
         description={clipMetaDescription(`${project.title}: ${project.tagline}`)}
         canonical={`https://www.tekmorasolution.com/work/${project.slug}`}
         image={project.imageUrl}

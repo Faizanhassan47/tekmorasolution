@@ -152,7 +152,7 @@ export const SERVICES_MARKET_MATRIX: ServiceMarketItem[] = [
     rank: 10,
     service: 'Performance / Reliability / Scaling',
     category: 'enterprise-cloud',
-    slug: 'performance-scaling-cloud-devops',
+    slug: 'integrations-software-engineering',
     attractivenessRating: 4,
     ratingType: 'fire',
     recommendation: 'Strong',
@@ -163,7 +163,7 @@ export const SERVICES_MARKET_MATRIX: ServiceMarketItem[] = [
     rank: 11,
     service: 'Cloud / DevOps / Deployment',
     category: 'enterprise-cloud',
-    slug: 'performance-scaling-cloud-devops',
+    slug: 'integrations-software-engineering',
     attractivenessRating: 4,
     ratingType: 'fire',
     recommendation: 'Supporting service',
@@ -223,7 +223,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '01',
     category: 'ai-automation',
     title: 'AI Integration + Workflow Automation',
-    shortDesc: 'Custom LLM pipelines, autonomous multi-step workflow automations, LangGraph & n8n connectors.',
+    shortDesc: 'AI integration and workflow automation for operations teams, including validated pipelines, human review, and connectors to existing business systems.',
     tagline: 'Connect AI-assisted processing to production workflows with validation, fallback handling, and human review where needed.',
     primaryTopic: 'Enterprise AI integration & workflow automation',
     heroHeadline: 'EMBED PREDICTABLE AI DIRECTLY INTO OPERATIONAL WORKFLOWS.',
@@ -286,7 +286,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '02',
     category: 'saas-modernization',
     title: 'SaaS Development',
-    shortDesc: 'Cloud-based software products with accounts, permissions, subscriptions, and product operations.',
+    shortDesc: 'SaaS product development for accounts, permissions, subscriptions, dashboards, and the operational tools a live product needs after launch.',
     tagline: 'Build your SaaS product on a practical foundation.',
     primaryTopic: 'SaaS product development',
     heroHeadline: 'Build your SaaS product on a practical foundation.',
@@ -359,7 +359,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '03',
     category: 'ai-automation',
     title: 'AI Agents / Business Process Automation',
-    shortDesc: 'Autonomous multi-agent swarms, tool-use execution, ERP/CRM action loops, deterministic error fallbacks.',
+    shortDesc: 'AI agents that complete supervised business tasks across APIs, records, and operational tools, with review steps and error fallbacks.',
     tagline: 'Autonomous software agents that execute complex operations across your entire software stack.',
     primaryTopic: 'Autonomous AI agents & process automation',
     heroHeadline: 'DEPLOY AUTONOMOUS AGENTS THAT SAFELY EXECUTE BUSINESS TASKS.',
@@ -422,7 +422,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '04',
     category: 'ai-automation',
     title: 'RAG / Private Company Data AI',
-    shortDesc: 'Hybrid vector search over proprietary enterprise documents with access controls, citations, and response validation.',
+    shortDesc: 'Private document search and question answering over company files, with access controls, source citations, and response checks.',
     tagline: 'Transform your proprietary corporate archives into an instant, confidential intelligence engine.',
     primaryTopic: 'Enterprise Retrieval-Augmented Generation (RAG)',
     heroHeadline: 'QUERY PROPRIETARY DATA WITH EXPLICIT ACCESS AND DEPLOYMENT CONTROLS.',
@@ -485,7 +485,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '05',
     category: 'security-systems',
     title: 'Security / Auth / Roles / Multi-Tenant Systems',
-    shortDesc: 'Granular RBAC/ABAC authorization, SAML/SSO, row-level tenant security, and tamper-proof audit trails.',
+    shortDesc: 'Security, authentication, roles, and multi-tenant architecture for business applications that need controlled access and auditable permissions.',
     tagline: 'Structured identity governance, tenant isolation, and auditable authorization controls.',
     primaryTopic: 'Enterprise security, identity governance & multi-tenancy',
     heroHeadline: 'ENTERPRISE ACCESS CONTROL AND TENANT ISOLATION ARCHITECTURES.',
@@ -611,7 +611,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '07',
     category: 'saas-modernization',
     title: 'API / Stripe / Third-Party Integrations',
-    shortDesc: 'High-volume webhooks, idempotent transactions, Stripe billing & payout engines, and enterprise CRM/ERP conduits.',
+    shortDesc: 'API and Stripe integrations for webhooks, billing, payouts, and controlled connections between existing business applications.',
     tagline: 'Reliable transaction pipelines connecting payments, ERPs, and third-party SaaS ecosystems.',
     primaryTopic: 'API development, Stripe integration & payment systems',
     heroHeadline: 'CONNECT PAYMENTS, STRIPE, AND THIRD-PARTY APIS WITH CONTROLLED FAILURE HANDLING.',
@@ -674,7 +674,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '08',
     category: 'enterprise-cloud',
     title: 'Business Dashboards & Internal Tools',
-    shortDesc: 'Custom dashboards and internal tools that replace spreadsheet reporting and fragmented back-office workflows.',
+    shortDesc: 'Custom dashboards and internal tools that replace spreadsheet reporting, scattered approvals, and fragmented back-office workflows for operations teams.',
     tagline: 'Dashboards and internal tools built around the decisions your team makes every day.',
     primaryTopic: 'Business dashboard and internal tools development',
     heroHeadline: 'Business dashboards and internal tools that replace spreadsheet chaos.',
@@ -784,11 +784,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
 
   // 09: Integrations & Software Engineering
   {
-    slug: 'performance-scaling-cloud-devops',
+    slug: 'integrations-software-engineering',
     number: '09',
     category: 'enterprise-cloud',
     title: 'Integrations & Software Engineering',
-    shortDesc: 'Connect applications, develop APIs, improve existing systems, and support ongoing releases.',
+    shortDesc: 'Connect applications, develop APIs, improve existing systems, and support ongoing releases with clearer integrations and maintainable code.',
     tagline: 'Make your existing software work better together.',
     primaryTopic: 'API integration and software engineering',
     heroHeadline: 'Make your existing software work better together.',
@@ -861,7 +861,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '10',
     category: 'enterprise-cloud',
     title: 'Maintenance & Evolution Retainers',
-    shortDesc: 'Planned engineering capacity for maintenance, dependency security updates, operational review, and feature work.',
+    shortDesc: 'Planned engineering capacity for maintenance, dependency and security updates, operational review, and agreed feature work after launch.',
     tagline: 'An agreed support cadence for maintaining and evolving production software.',
     primaryTopic: 'Ongoing software maintenance & engineering retainers',
     heroHeadline: 'PROACTIVE ENGINEERING SUPPORT AND CONTINUOUS EVOLUTION.',
@@ -924,7 +924,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '11',
     category: 'ai-automation',
     title: 'AI Customer Support / Chatbots',
-    shortDesc: 'Context-aware support agents connected to ticketing systems, real-time database lookups, and human escalation handoffs.',
+    shortDesc: 'Customer support chatbots connected to ticketing systems, operational lookups, and human handoff when a conversation needs a person.',
     tagline: 'Context-grounded customer service AI connected directly to your transactional databases.',
     primaryTopic: 'AI customer support agents & integrated chatbot systems',
     heroHeadline: 'ENTERPRISE AI SUPPORT CONNECTED DIRECTLY TO YOUR REAL DATA.',
@@ -987,7 +987,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '12',
     category: 'saas-modernization',
     title: 'Web Application Development',
-    shortDesc: 'Custom web apps, portals, and dashboards for business workflows not brochure sites.',
+    shortDesc: 'Custom web application development for portals, dashboards, and workflow tools that staff and customers use to complete repeatable business tasks.',
     tagline: 'Web applications designed around repeatable business tasks.',
     primaryTopic: 'Custom web application development',
     heroHeadline: 'Custom web applications designed around real workflows.',
@@ -1060,7 +1060,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '13',
     category: 'enterprise-cloud',
     title: 'Mobile App Development',
-    shortDesc: 'Mobile applications for customers, teams, and everyday workflows.',
+    shortDesc: 'Mobile app development for customers, field teams, and everyday workflows, including account access, notifications, and operational data capture.',
     tagline: 'Mobile apps that make everyday tasks easier.',
     primaryTopic: 'Mobile app development',
     heroHeadline: 'Mobile apps that make everyday tasks easier.',
@@ -1133,7 +1133,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '14',
     category: 'enterprise-cloud',
     title: 'Enterprise Software Development',
-    shortDesc: 'Dashboards, permissions, reporting and internal workflows for complex organizations.',
+    shortDesc: 'Enterprise software for dashboards, permissions, reporting, and internal workflows used across departments and operating teams.',
     tagline: 'Custom enterprise architectures replacing disconnected tools with reliable platforms.',
     primaryTopic: 'Enterprise software development',
     heroHeadline: 'ENTERPRISE PLATFORMS THAT UNIFY COMPLEX BUSINESS OPERATIONS.',
@@ -1196,12 +1196,12 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '15',
     category: 'enterprise-cloud',
     title: 'SAP Business One Operational Integration',
-    shortDesc: 'Connect warehouse, manufacturing, and operational apps to SAP Business One without slowing the live ERP.',
+    shortDesc: 'SAP Business One integration for warehouse, manufacturing, and operational apps, with controlled reads and writes that keep the live ERP responsive.',
     tagline: 'Operational software connected to SAP Business One.',
     primaryTopic: 'SAP Business One operational integration',
     heroHeadline: 'Connect operational workflows to SAP Business One.',
     overview:
-      'Tekmora Solutions builds integration layers and operator-facing interfaces that talk to SAP Business One. Typical work includes warehouse scanners, goods-receipt commits, shop-floor monitors, and inventory visibility so teams stop re-keying into SAP screens. For Service Layer / DI API middleware alone, see the technical SAP B1 automation page.',
+      'Tekmora Solutions builds integration layers and operator-facing interfaces that talk to SAP Business One. Typical work includes warehouse scanners, goods-receipt commits, shop-floor monitors, inventory visibility, and Service Layer or DI API middleware so teams stop re-keying into SAP screens.',
     keyCapabilities: [
       {
         title: 'Service Layer & DI API connectivity',
@@ -1268,12 +1268,12 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: '16',
     category: 'enterprise-cloud',
     title: 'Warehouse Management Software & GRN Automation',
-    shortDesc: 'Custom warehouse software for receiving, GRN processing, inventory visibility, and dock-to-stock workflows.',
+    shortDesc: 'Warehouse management software for receiving, GRN processing, inventory visibility, labeling, and dock-to-stock workflows used by floor and office teams.',
     tagline: 'Warehouse receiving and GRN automation built around dock and floor work.',
     primaryTopic: 'Warehouse management software and GRN automation',
     heroHeadline: 'Warehouse management software and GRN automation for receiving teams.',
     overview:
-      'Many warehouses still rely on paper GRNs, spreadsheets, and re-keying into an ERP such as SAP Business One. Tekmora Solutions builds warehouse management software focused on receiving, purchase-order checks, inventory visibility, labeling, and dock-to-stock workflows so floor data stays consistent without buying a full packaged WMS when you only need the pieces that matter. For broader ERP-connected warehouse execution platforms, see the ERP-connected WMS page.',
+      'Many warehouses still rely on paper GRNs, spreadsheets, and re-keying into an ERP such as SAP Business One. Tekmora Solutions builds warehouse management software focused on receiving, purchase-order checks, inventory visibility, labeling, put-away, transfers, and dock-to-stock workflows so floor data stays consistent without buying a full packaged WMS when you only need the pieces that matter.',
     architectureApproach:
       'Start with the dock and floor process: documents, SKUs, exceptions, and where data must land in ERP or inventory systems. Build the first release around receiving and visibility, then expand to put-away, transfers, or labeling as the operation proves the workflow.',
     keyCapabilities: [
@@ -1495,7 +1495,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: 'C01',
     category: 'enterprise-cloud',
     title: 'Custom Software Development',
-    shortDesc: 'Applications built around your processes, users, and business requirements.',
+    shortDesc: 'Custom software development for applications shaped around your processes, users, permissions, and the business requirements that off-the-shelf tools miss.',
     tagline: 'Custom software built for your business.',
     primaryTopic: 'Custom software development',
     heroHeadline: 'Custom software built for your business.',
@@ -1544,7 +1544,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: 'C01B',
     category: 'enterprise-cloud',
     title: 'ERP & Operations Software',
-    shortDesc: 'Custom systems that centralize orders, inventory, approvals, reporting, and day-to-day operational workflows.',
+    shortDesc: 'Operations software that centralizes orders, inventory, approvals, reporting, and day-to-day workflows in one maintainable business system.',
     tagline: 'Operations software built around how your business actually runs.',
     primaryTopic: 'ERP and operations software development',
     heroHeadline: 'ERP and operations software that centralizes real work.',
@@ -1656,7 +1656,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: 'C05B',
     category: 'saas-modernization',
     title: 'UI/UX Design',
-    shortDesc: 'Interfaces designed around what users need to accomplish.',
+    shortDesc: 'UI/UX and product design for business software, covering user flows, interface states, and screens shaped around the tasks people need to complete.',
     tagline: 'Product design that makes complex work easier.',
     primaryTopic: 'UI/UX design services',
     heroHeadline: 'Product design that makes complex work easier.',
@@ -1705,136 +1705,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
     relevantProjectSlugs: ['ems-employee-management', 'citi-books-platform', 'glucotrack-cgm']
   },
   {
-    slug: 'web-development',
-    number: 'C02',
-    category: 'saas-modernization',
-    title: 'Business Website & CMS Development',
-    shortDesc: 'Business websites, content platforms, and CMS implementations built for maintainable publishing.',
-    tagline: 'Websites and content platforms that teams can maintain.',
-    primaryTopic: 'Business website and CMS development',
-    heroHeadline: 'Business websites built for clear content and maintainable publishing.',
-    overview: 'We build business websites and content-led platforms where the primary need is to explain services, publish information, and help visitors take the next step. The scope can include a headless or traditional CMS, reusable page templates, search-friendly rendering, forms, and measured performance budgets. For portals and workflow-heavy products, use our business web application service.',
-    architectureApproach: 'Server-Side Rendered (SSR) or Static Site Generated (SSG) frontends backed by highly available REST/GraphQL APIs, deployed on scalable cloud infrastructure.',
-    keyCapabilities: [
-      { title: 'Complex State Management', description: 'Handling massive datasets in the browser without freezing the UI.' },
-      { title: 'Real-Time Synchronization', description: 'WebSockets for instant data updates across all connected clients.' },
-      { title: 'Enterprise Security', description: 'SSO integration, strict RBAC, and OWASP top 10 protection.' }
-    ],
-    technicalStack: [
-      { category: 'Frontend', items: ['React', 'Next.js', 'Vue.js'] },
-      { category: 'Backend', items: ['Node.js', 'Go', 'GraphQL'] }
-    ],
-    developmentProcess: [
-      { phase: '01', name: 'UX/UI Design', description: 'Creating intuitive interfaces for complex data.' },
-      { phase: '02', name: 'Frontend Engineering', description: 'Building the interactive components.' },
-      { phase: '03', name: 'Backend Integration', description: 'Wiring up the APIs and database.' },
-      { phase: '04', name: 'Performance Tuning', description: 'Optimizing rendering and network payloads.' }
-    ],
-    faqs: [
-      { question: 'Can the app work offline?', answer: 'Yes, we can build Progressive Web Apps (PWAs) with offline sync capabilities.' },
-      { question: 'Is it mobile responsive?', answer: 'Absolutely. All our web applications are fully responsive across desktop, tablet, and mobile.' }
-    ],
-    relevantProjectSlugs: ['grabzer-admin', 'leoedge-dashboard'],
-    businessProblems: [
-      { title: 'Slow legacy portals', description: 'Your current web app takes 10+ seconds to load critical reports.' },
-      { title: 'Poor user experience', description: 'Employees hate using the internal tools because they are clunky and confusing.' }
-    ],
-    industries: ['SaaS', 'B2B Services', 'E-commerce']
-  },
-  {
-    slug: 'erp-wms-development',
-    number: 'C03',
-    category: 'enterprise-cloud',
-    title: 'ERP-Connected Warehouse Execution',
-    shortDesc: 'Full warehouse execution layers scanning, put-away, transfers, and dispatch wired to an existing ERP.',
-    tagline: 'Warehouse-floor execution connected to ERP inventory and dispatch.',
-    primaryTopic: 'ERP-connected warehouse execution systems',
-    heroHeadline: 'Warehouse execution platforms connected to ERP workflows.',
-    overview:
-      'Use this page when you need a broader warehouse execution layer barcode put-away, transfers, picking, and dispatch coordinated with an existing ERP. Receiving and GRN automation alone belong on the Warehouse Management Software page. SAP Business One-specific operator apps and commits are covered on the SAP Business One operational integration page.',
-    architectureApproach: 'Event-driven architecture to handle high-volume inventory movements, coupled with offline-first mobile scanning applications for warehouse floor staff.',
-    keyCapabilities: [
-      { title: 'Inventory Management', description: 'Real-time stock visibility and location tracking.' },
-      { title: 'Barcode / QR Workflows', description: 'Mobile scanning for GR, GI, and transfers.' },
-      { title: 'Dispatch Management', description: 'Route optimization and carrier integration.' }
-    ],
-    technicalStack: [
-      { category: 'Core Systems', items: ['.NET', 'Node.js', 'SQL Server'] },
-      { category: 'Mobile & Hardware', items: ['React Native', 'Zebra Scanners'] }
-    ],
-    developmentProcess: [
-      { phase: '01', name: 'Process Mapping', description: 'Documenting the physical flow of goods.' },
-      { phase: '02', name: 'System Design', description: 'Architecting the database and integration points.' },
-      { phase: '03', name: 'Hardware Integration', description: 'Connecting scanners and label printers.' },
-      { phase: '04', name: 'Floor Testing', description: 'Validating workflows in the actual warehouse environment.' }
-    ],
-    faqs: [
-      { question: 'Can you replace an existing warehouse system?', answer: 'Yes, we specialize in migrating from legacy or paper-based systems to modern digital platforms.' },
-      { question: 'Can you build modules incrementally?', answer: 'Yes. We often start with Goods Receipt and incrementally roll out Dispatch, Returns, and cycle counting.' }
-    ],
-    relevantProjectSlugs: ['warehouse-grn-automation', 'service-manager-system'],
-    businessProblems: [
-      { title: 'Lost inventory', description: 'Items are in the warehouse but cannot be located in the system.' },
-      { title: 'Manual data entry errors', description: 'Paper-based picking leads to shipping the wrong items.' }
-    ],
-    industries: ['Logistics', 'Retail', 'Manufacturing', 'Wholesale']
-  },
-  {
-    slug: 'sap-b1-integration',
-    number: 'C04',
-    category: 'enterprise-cloud',
-    title: 'SAP B1 Service Layer & DI API Automation',
-    shortDesc: 'Technical middleware for SAP Business One Service Layer and DI API document posting, sync, and portals.',
-    tagline: 'Controlled SAP Business One data flows through Service Layer and DI API.',
-    primaryTopic: 'SAP B1 Service Layer and DI API automation',
-    heroHeadline: 'Technical SAP Business One middleware and document automation.',
-    overview:
-      'This specialist page is for engineering teams that need SAP Business One Service Layer or DI API middleware: validated document creation, inventory sync, portal pricing/stock reads, retries, and observable failures. For warehouse receiving UIs and plant-floor SAP outcomes, start with SAP Business One Operational Integration.',
-    architectureApproach:
-      'Middleware that caches SAP Business One reads in Redis/ where appropriate, so portals and scanners do not overwhelm the Service Layer while write paths stay validated and idempotent.',
-    keyCapabilities: [
-      { title: 'Service Layer API integration', description: 'Secure, high-performance communication with SAP Business One Service Layer.' },
-      { title: 'B2B portal data access', description: 'Customer portals reading real-time SAP pricing and stock.' },
-      { title: 'Automated document creation', description: 'Sales orders, invoices, and deliveries posted through approved SAP APIs.' }
-    ],
-    technicalStack: [
-      { category: 'Integration layer', items: ['Node.js', 'C#', 'SAP Service Layer', 'OData'] },
-      { category: 'Database', items: ['MS SQL Server', 'SAP HANA', 'Redis'] }
-    ],
-    developmentProcess: [
-      { phase: '01', name: 'Data mapping', description: 'Align external models with SAP Business One UDFs and standard objects.' },
-      { phase: '02', name: 'Middleware architecture', description: 'Build the synchronization engine, queues, and failure handling.' },
-      { phase: '03', name: 'Bi-directional sync', description: 'Implement queue-based transfers with reconciliation.' },
-      { phase: '04', name: 'UAT & go-live', description: 'Test in a SAP sandbox before production cutover.' }
-    ],
-    faqs: [
-      {
-        question: 'Do you support SAP HANA and SQL Server?',
-        answer: 'Yes. We integrate with SAP Business One deployments on both SAP HANA and Microsoft SQL Server.'
-      },
-      {
-        question: 'Can you handle custom UDFs and UDOs?',
-        answer: 'Yes. Integrations can read and write User-Defined Fields and User-Defined Objects when the SAP company database exposes them.'
-      },
-      {
-        question: 'When should I use the operational integration page instead?',
-        answer:
-          'Choose SAP Business One Operational Integration when the buyer goal is warehouse, manufacturing, or operator workflows. Use this page when the brief is middleware, Service Layer contracts, or portal API access.'
-      }
-    ],
-    relevantProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation'],
-    businessProblems: [
-      { title: 'Siloed systems', description: 'An ecommerce or portal site does not talk to SAP Business One, so orders are re-entered by hand.' },
-      { title: 'Slow reporting', description: 'Pulling live production data out of SAP takes hours without a controlled read path.' }
-    ],
-    industries: ['Manufacturing', 'Distribution', 'Retail']
-  },
-  {
     slug: 'mobile-app-development',
     number: 'C05',
     category: 'enterprise-cloud',
     title: 'Mobile App Development',
-    shortDesc: 'Native and cross-platform mobile apps for iOS and Android.',
+    shortDesc: 'Native and cross-platform mobile apps for iOS and Android, including offline workflows and hardware integrations where field teams need them.',
     tagline: 'Enterprise mobility solutions that work anywhere, even offline.',
     primaryTopic: 'Mobile App Engineering',
     heroHeadline: 'MISSION-CRITICAL MOBILE APPLICATIONS.',
@@ -1871,7 +1746,7 @@ export const SERVICES_DATA: ServiceDetail[] = [
     number: 'C06',
     category: 'enterprise-cloud',
     title: 'Data Analytics & Power BI',
-    shortDesc: 'Transforming raw database records into actionable business intelligence.',
+    shortDesc: 'Data analytics and Power BI dashboards that turn approved database records into operational reports managers can review.',
     tagline: 'See the true velocity and profitability of your business in real time.',
     primaryTopic: 'Data & BI',
     heroHeadline: 'ACTIONABLE BUSINESS INTELLIGENCE.',
@@ -1904,48 +1779,11 @@ export const SERVICES_DATA: ServiceDetail[] = [
     industries: ['Finance', 'Manufacturing', 'Retail', 'Healthcare']
   },
   {
-    slug: 'api-integration',
-    number: 'C07',
-    category: 'saas-modernization',
-    title: 'API & System Integration',
-    shortDesc: 'Connecting disparate software systems via robust APIs.',
-    tagline: 'We make your software talk to each other.',
-    primaryTopic: 'System Integration',
-    heroHeadline: 'ENTERPRISE SYSTEM INTEGRATION.',
-    overview: 'We engineer resilient middleware that connects legacy systems, third-party SaaS, and custom applications. We eliminate manual data entry by automating the flow of information across your entire technical ecosystem.',
-    architectureApproach: 'Asynchronous event-driven architecture can use message queues (RabbitMQ/BullMQ), retry policies, dead-letter handling, and idempotent webhook receivers to improve delivery resilience and control duplicate processing.',
-    keyCapabilities: [
-      { title: 'Custom Middleware Engineering', description: 'Building the connective tissue between closed systems.' },
-      { title: 'API Gateway Design', description: 'Creating clean, secure, and documented APIs for your partners.' },
-      { title: 'Webhook Management', description: 'Handling high-volume incoming events reliably.' }
-    ],
-    technicalStack: [
-      { category: 'Backend & APIs', items: ['Node.js', 'Go', 'GraphQL', 'REST'] },
-      { category: 'Queues', items: ['RabbitMQ', 'Redis Streams', 'BullMQ'] }
-    ],
-    developmentProcess: [
-      { phase: '01', name: 'API Auditing', description: 'Reviewing rate limits, authentication methods, and data payloads.' },
-      { phase: '02', name: 'Middleware Architecture', description: 'Designing the robust message queues and dead-letter queues.' },
-      { phase: '03', name: 'Data Transformation', description: 'Mapping schemas between the connected systems.' },
-      { phase: '04', name: 'Stress Testing', description: 'Simulating outages to ensure the system recovers gracefully.' }
-    ],
-    faqs: [
-      { question: 'What happens if the receiving API goes down?', answer: 'A suitable integration can queue requests, retry with bounded exponential backoff, surface exhausted attempts, and support reconciliation. Recovery behavior is tested against the receiving systems constraints.' },
-      { question: 'Can you integrate with SOAP APIs?', answer: 'Yes, we regularly integrate with legacy SOAP, XML, and even flat-file FTP drops.' }
-    ],
-    relevantProjectSlugs: ['api-stripe-integrations', 'citi-books-platform'],
-    businessProblems: [
-      { title: 'Double data entry', description: 'Employees have to type the same information into the CRM and the accounting software.' },
-      { title: 'Data silos', description: 'Valuable customer data is locked in tools that don\'t communicate.' }
-    ],
-    industries: ['SaaS', 'E-commerce', 'B2B Services']
-  },
-  {
     slug: 'shopify-development',
     number: 'C08',
     category: 'saas-modernization',
     title: 'Shopify Development',
-    shortDesc: 'Shopify store setup, theme customization, apps, and checkout-focused ecommerce improvements.',
+    shortDesc: 'Shopify development for store setup, theme customization, apps, catalog structure, and checkout-focused improvements that help the store sell cleanly.',
     tagline: 'Shopify stores built for selling, not just launching a theme.',
     primaryTopic: 'Shopify development',
     heroHeadline: 'Shopify development for stores that need to sell cleanly.',

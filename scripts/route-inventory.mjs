@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 
 const ROOT = new URL('../', import.meta.url);
 const SITE_URL = 'https://www.tekmorasolution.com';
+const DEFAULT_LASTMOD = '2026-12-27';
 
 const read = (path) => readFile(new URL(path, ROOT), 'utf8');
 const unique = (values) => [...new Set(values)];
@@ -12,7 +13,8 @@ export async function getRouteInventory() {
     ['src/data/services.ts', '/services/', 'monthly'],
     ['src/data/projects.ts', '/work/', 'monthly'],
     ['src/data/industries.ts', '/industries/', 'monthly'],
-    ['src/data/insights.ts', '/insights/', 'monthly']
+    ['src/data/insights.ts', '/insights/', 'monthly'],
+    ['src/data/insightsPack.ts', '/insights/', 'monthly']
   ];
   const details = [];
 
@@ -24,15 +26,15 @@ export async function getRouteInventory() {
       const block = text.slice(blockStart, nextBlock < 0 ? undefined : nextBlock);
       const updated = block.match(/updatedDate:\s*'([^']+)'/)?.[1]
         || block.match(/publishDate:\s*'([^']+)'/)?.[1];
-      const parsedDate = updated ? new Date(updated) : null;
+      const parsedDate = updated ? new Date(`${updated} UTC`) : null;
       details.push({
         id: `${prefix}${slug}`,
         path: `${prefix}${slug}`,
         changefreq,
         priority: 0.7,
-        ...(parsedDate && !Number.isNaN(parsedDate.valueOf())
-          ? { lastmod: parsedDate.toISOString().slice(0, 10) }
-          : {})
+        lastmod: parsedDate && !Number.isNaN(parsedDate.valueOf())
+          ? parsedDate.toISOString().slice(0, 10)
+          : DEFAULT_LASTMOD
       });
     }
   }
@@ -40,6 +42,7 @@ export async function getRouteInventory() {
   return [...base, ...details.filter(detail => !base.some(route => route.path === detail.path))]
     .map(route => ({
       ...route,
+      lastmod: route.lastmod || DEFAULT_LASTMOD,
       url: `${SITE_URL}${route.path === '/' ? '/' : route.path}`
     }));
 }

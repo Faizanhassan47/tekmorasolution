@@ -68,6 +68,12 @@ const AnimatedRoutes = () => {
           <Route path="/work/dome-enterprise" element={<Navigate to="/work/ems-employee-management" replace />} />
           {/* Google discovered this bad path; real page is /workflow */}
           <Route path="/work/workflow" element={<Navigate to="/workflow" replace />} />
+          <Route path="/services/sap-b1-integration" element={<Navigate to="/services/sap-business-one-integration" replace />} />
+          <Route path="/services/web-development" element={<Navigate to="/services/web-application-development" replace />} />
+          <Route path="/services/api-integration" element={<Navigate to="/services/api-stripe-integrations" replace />} />
+          <Route path="/services/erp-wms-development" element={<Navigate to="/services/warehouse-management-systems" replace />} />
+          <Route path="/services/performance-scaling-cloud-devops" element={<Navigate to="/services/integrations-software-engineering" replace />} />
+          <Route path="/blog" element={<Navigate to="/insights" replace />} />
           <Route path="*" element={<PageTransition><NotFoundPage /></PageTransition>} />
         </Routes>
       </AnimatePresence>

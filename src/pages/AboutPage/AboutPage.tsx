@@ -30,8 +30,8 @@ export const AboutPage: React.FC = () => {
   return (
     <main className="about-page" id="main-content">
       <SEOHead
-        title="About Tekmora Solutions — Software Development Company"
-        description="Tekmora Solutions (www.tekmorasolution.com) builds warehouse automation, SAP Business One integrations, and custom software for operations teams."
+        title="About Tekmora Solutions | Custom Software Company"
+        description="Tekmora Solutions builds custom software for warehouse, field-service, and operations teams, covering web apps, mobile, SaaS, and connected systems."
         canonical="https://www.tekmorasolution.com/about"
         jsonLd={buildFaqSchema(ABOUT_FAQS)}
       />
@@ -103,10 +103,10 @@ export const AboutPage: React.FC = () => {
               <div>
                 <h2>Leadership and delivery</h2>
                 <p>
-                  Tekmora Solutions is led by the people who scope, design, and ship the work. Prospects should be able to identify who is responsible for delivery, not just a company brand.
+                  Tekmora Solutions is led by the people who scope, design, and ship the work. Clients work with the people responsible for planning, design, and delivery.
                 </p>
                 <p>
-                  Founder name, photograph, and professional background will appear here as soon as the approved details are added in the company profile. Until then, project case studies are the clearest evidence of the work.
+                  Project case studies are the clearest public evidence of how requirements, constraints, and delivery decisions were handled.
                 </p>
               </div>
               <div>

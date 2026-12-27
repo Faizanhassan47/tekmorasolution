@@ -35,7 +35,7 @@ const FEATURED_PROJECTS: ProjectFeature[] = [
       { label: 'Users', val: 'HR· Employees' }
     ],
     slug: 'ems-employee-management',
-    imageSrc: '/projects/ems.png',
+    imageSrc: '/projects/ems.webp',
     imageAlt: 'EMS Employee Management System dashboard and mobile self-service',
     visualPosition: 'right'
   },
@@ -53,7 +53,7 @@ const FEATURED_PROJECTS: ProjectFeature[] = [
       { label: 'Field ops', val: 'QR· Complete visit' }
     ],
     slug: 'service-manager-system',
-    imageSrc: '/projects/service-manager.png',
+    imageSrc: '/projects/service-manager.webp',
     imageAlt: 'Service Manager System mobile field service application',
     visualPosition: 'left'
   },

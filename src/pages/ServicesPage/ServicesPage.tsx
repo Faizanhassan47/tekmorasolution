@@ -26,11 +26,11 @@ const GROUP_META: Record<
   enterprise: {
     title: 'Enterprise Solutions',
     text: 'Operations software for orders, inventory, warehouse workflows, reporting, and system connections.',
-    image: '/images/marketing/services/warehouse-operations.jpg',
+    image: '/images/marketing/services/warehouse-operations.webp',
     imageAlt: 'Warehouse operations floor with inventory handling',
     related: [
       { label: 'Warehouse GRN', to: '/work/warehouse-grn-automation' },
-      { label: 'SAP B1 Dashboard', to: '/work/sap-b1-production-dashboard' }
+      { label: 'Production Dashboard', to: '/work/sap-b1-production-dashboard' }
     ]
   },
   digital: {
@@ -65,13 +65,10 @@ const GROUP_SLUGS: Record<GroupId, string[]> = {
     'erp-operations-software',
     'warehouse-management-systems',
     'internal-tools-dashboards',
-    'performance-scaling-cloud-devops',
-    'sap-business-one-integration',
-    'erp-wms-development',
-    'sap-b1-integration',
-    'api-integration'
+    'integrations-software-engineering',
+    'sap-business-one-integration'
   ],
-  digital: ['wordpress-development', 'shopify-development', 'ui-ux-product-design', 'web-development'],
+  digital: ['wordpress-development', 'shopify-development', 'ui-ux-product-design'],
   specialist: [
     'ai-integration-workflow-automation',
     'ai-agents-process-automation',
@@ -115,8 +112,8 @@ export const ServicesPage: React.FC = () => {
   return (
     <main className="services-page corp-services" id="main-content">
       <SEOHead
-        title="Software Development Services Tekmora Solutions"
-        description="Custom software, ERP, warehouse software, business dashboards, web apps, mobile apps, SaaS, WordPress, Shopify, and integrations from Tekmora Solutions."
+        title="Software Development Services | Tekmora"
+        description="Custom software, warehouse systems, operations dashboards, web apps, mobile apps, SaaS, WordPress, Shopify, and integrations from Tekmora Solutions."
         canonical="https://www.tekmorasolution.com/services"
         jsonLd={buildServicesItemListSchema()}
       />

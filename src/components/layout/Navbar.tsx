@@ -24,8 +24,8 @@ const SERVICE_GROUPS = [
     title: 'Enterprise Solutions',
     items: [
       { label: 'Warehouse & GRN', to: '/services/warehouse-management-systems' },
-      { label: 'SAP Business One', to: '/services/sap-business-one-integration' },
-      { label: 'ERP & Operations', to: '/services/erp-operations-software' },
+      { label: 'System Integrations', to: '/services/sap-business-one-integration' },
+      { label: 'Operations Software', to: '/services/erp-operations-software' },
       { label: 'Dashboards & Tools', to: '/services/internal-tools-dashboards' }
     ]
   },

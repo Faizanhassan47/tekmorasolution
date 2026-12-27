@@ -3,9 +3,10 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { INSIGHTS_DATA, type InsightArticle } from '../../data/insights';
 import { SERVICES_DATA } from '../../data/services';
 import { PROJECTS } from '../../data/projects';
+import { INDUSTRIES_DATA } from '../../data/industries';
 import { ArrowLeft, ArrowUpRight, Clock, Calendar, ShieldCheck, Layers } from 'lucide-react';
 import { SEOHead } from '../../components/seo/SEOHead';
-import { ORGANIZATION_ID } from '../../data/aiSeo';
+import { ORGANIZATION_ID, buildFaqSchema } from '../../data/aiSeo';
 import { clipMetaDescription } from '../../utils/metaDescription';
 import './InsightDetailPage.css';
 
@@ -23,11 +24,17 @@ export const InsightDetailPage: React.FC = () => {
   const article: InsightArticle | undefined = INSIGHTS_DATA[currentIdx];
   const nextArticle = INSIGHTS_DATA[(currentIdx + 1) % INSIGHTS_DATA.length];
 
+  const uniqueBySlug = <T extends { slug: string }>(items: T[]) =>
+    items.filter((item, index, list) => list.findIndex(entry => entry.slug === item.slug) === index);
+
   const relatedServices = article
-    ? SERVICES_DATA.filter(s => article.relatedServiceSlugs.includes(s.slug))
+    ? uniqueBySlug(SERVICES_DATA.filter(s => article.relatedServiceSlugs.includes(s.slug)))
     : [];
   const relatedProjects = article
-    ? PROJECTS.filter(p => article.relatedProjectSlugs.includes(p.slug))
+    ? uniqueBySlug(PROJECTS.filter(p => article.relatedProjectSlugs.includes(p.slug)))
+    : [];
+  const relatedIndustries = article?.relatedIndustrySlugs
+    ? uniqueBySlug(INDUSTRIES_DATA.filter(industry => article.relatedIndustrySlugs?.includes(industry.slug)))
     : [];
 
   useEffect(() => {
@@ -57,7 +64,7 @@ export const InsightDetailPage: React.FC = () => {
     '@type': 'Article',
     '@id': `${articleUrl}#article`,
     headline: article.title,
-    description: article.summary,
+    description: article.seoDescription ?? article.summary,
     url: articleUrl,
     mainEntityOfPage: { '@id': `${articleUrl}#webpage` },
     inLanguage: 'en-US',
@@ -71,11 +78,11 @@ export const InsightDetailPage: React.FC = () => {
   return (
     <main className="insight-detail-page" id="main-content">
       <SEOHead
-        title={`${article.title} | Tekmora Insights`}
-        description={clipMetaDescription(article.summary)}
+        title={article.seoTitle ?? `${article.title} | Tekmora`}
+        description={clipMetaDescription(article.seoDescription ?? article.summary)}
         canonical={`https://www.tekmorasolution.com/insights/${article.slug}`}
         type="article"
-        jsonLd={articleJsonLd}
+        jsonLd={article.faqs?.length ? [articleJsonLd, buildFaqSchema(article.faqs)] : articleJsonLd}
       />
 
       {/* Hero / Header */}
@@ -127,14 +134,51 @@ export const InsightDetailPage: React.FC = () => {
                   <p key={pIdx} className="article-p">{p}</p>
                 ))}
 
+                {sec.table && (
+                  <div className="article-table-wrap">
+                    <table className="article-table">
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map(header => (
+                            <th key={header}>{header}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map(row => (
+                          <tr key={row[0]}>
+                            {row.map(cell => (
+                              <td key={cell}>{cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
                 {sec.callout && (
                   <blockquote className="article-callout">
-                    <span className="callout-indicator font-mono">CRITICAL ARCHITECTURAL NOTE</span>
+                    <span className="callout-indicator font-mono">KEY POINT</span>
                     <p>{sec.callout}</p>
                   </blockquote>
                 )}
               </section>
             ))}
+
+            {article.faqs && article.faqs.length > 0 && (
+              <section className="article-faq-section">
+                <h2 className="section-h2 font-display">Frequently Asked Questions</h2>
+                <div className="article-faq-list">
+                  {article.faqs.map(faq => (
+                    <details key={faq.question} className="article-faq-item">
+                      <summary>{faq.question}</summary>
+                      <p>{faq.answer}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
           </article>
 
           {/* Side Context Rail */}
@@ -150,6 +194,23 @@ export const InsightDetailPage: React.FC = () => {
                   {relatedServices.map(srv => (
                     <Link key={srv.slug} to={`/services/${srv.slug}`} className="widget-link-item font-mono">
                       <span>{srv.title}</span>
+                      <ArrowUpRight size={13} />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {relatedIndustries.length > 0 && (
+              <div className="sidebar-widget">
+                <div className="widget-header font-mono">
+                  <Layers size={14} className="text-orange" />
+                  <span>RELATED INDUSTRIES</span>
+                </div>
+                <div className="widget-links-list">
+                  {relatedIndustries.map(industry => (
+                    <Link key={industry.slug} to={`/industries/${industry.slug}`} className="widget-link-item font-mono">
+                      <span>{industry.title}</span>
                       <ArrowUpRight size={13} />
                     </Link>
                   ))}

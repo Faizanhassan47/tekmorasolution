@@ -37,7 +37,7 @@ export const PUBLIC_SERVICE_OFFERS = [
   },
   {
     name: 'Integrations and Software Engineering',
-    slug: 'api-integration',
+    slug: 'integrations-software-engineering',
     description: 'APIs, third-party integrations, and improvements to existing systems.'
   },
   {
@@ -67,7 +67,7 @@ export const buildOrganizationSchema = () => ({
   '@type': ['Organization', 'ProfessionalService'],
   '@id': ORGANIZATION_ID,
   name: 'Tekmora Solutions',
-  alternateName: ['Tekmora', 'Tekmora Solution'],
+  alternateName: ['Tekmora'],
   url: 'https://www.tekmorasolution.com',
   logo: {
     '@type': 'ImageObject',
@@ -75,7 +75,7 @@ export const buildOrganizationSchema = () => ({
   },
   image: 'https://www.tekmorasolution.com/og-image-optimized.jpg',
   description:
-    'Tekmora Solutions is a custom software development company for warehouse, field-service and operations teams. We design and build web apps, mobile apps, SaaS products, ERP-style systems, warehouse software, business dashboards, WordPress sites, and Shopify stores.',
+    'Tekmora Solutions is a custom software development company for warehouse, field-service and operations teams. We design and build web apps, mobile apps, SaaS products, operations systems, warehouse software, business dashboards, WordPress sites, and Shopify stores.',
   sameAs: ['https://www.linkedin.com/company/tekmora-solution'],
   email: 'info@tekmorasolution.com',
   contactPoint: {

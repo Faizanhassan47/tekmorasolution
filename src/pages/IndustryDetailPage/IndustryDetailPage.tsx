@@ -57,8 +57,8 @@ export const IndustryDetailPage: React.FC = () => {
   return (
     <main className="industry-detail-page" id="main-content">
       <SEOHead
-        title={`${industry.title} Software Solutions | Tekmora`}
-        description={clipMetaDescription(industry.tagline || industry.overview)}
+        title={industry.seoTitle ?? `${industry.title} | Tekmora`}
+        description={clipMetaDescription(industry.seoDescription || industry.tagline || industry.overview)}
         canonical={`https://www.tekmorasolution.com/industries/${industry.slug}`}
         type="service"
         jsonLd={industryJsonLd}

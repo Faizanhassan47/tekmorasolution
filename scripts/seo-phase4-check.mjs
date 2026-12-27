@@ -43,7 +43,7 @@ const paths = [
   '/services/mobile-app-development',
   '/services/saas-engineering-modernization',
   '/services/ui-ux-product-design',
-  '/services/performance-scaling-cloud-devops',
+  '/services/integrations-software-engineering',
   '/work',
   '/agency-partners',
   '/contact',
