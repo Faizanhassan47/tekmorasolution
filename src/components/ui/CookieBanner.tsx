@@ -17,6 +17,13 @@ export const CookieBanner: React.FC = () => {
     }
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.cookieBanner = isVisible ? 'open' : 'closed';
+    return () => {
+      delete document.documentElement.dataset.cookieBanner;
+    };
+  }, [isVisible]);
+
   const handleAccept = () => {
     localStorage.setItem('tekmora_cookie_consent', 'granted');
     setIsVisible(false);

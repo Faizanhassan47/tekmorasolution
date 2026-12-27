@@ -2,10 +2,20 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/", "has": [{ "type": "host", "value": "tekmorasolution.com" }], "destination": "https://www.tekmorasolution.com/", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "tekmorasolution.com" }], "destination": "https://www.tekmorasolution.com/:path*", "permanent": true },
     { "source": "/work/matrix-field-service", "destination": "/work/service-manager-system", "statusCode": 301 },
     { "source": "/work/dome-enterprise", "destination": "/work/ems-employee-management", "statusCode": 301 },
     { "source": "/case-study", "destination": "/work", "permanent": true },
-    { "source": "/case-studies", "destination": "/work", "permanent": true }
+    { "source": "/case-studies", "destination": "/work", "permanent": true },
+    { "source": "/services/sap-b1-integration", "destination": "/services/sap-business-one-integration", "permanent": true },
+    { "source": "/services/web-development", "destination": "/services/web-application-development", "permanent": true },
+    { "source": "/services/api-integration", "destination": "/services/api-stripe-integrations", "permanent": true },
+    { "source": "/services/erp-wms-development", "destination": "/services/warehouse-management-systems", "permanent": true },
+    { "source": "/services/performance-scaling-cloud-devops", "destination": "/services/integrations-software-engineering", "permanent": true },
+    { "source": "/blog", "destination": "/insights", "permanent": true },
+    { "source": "/feed.xml", "destination": "/rss.xml", "permanent": true },
+    { "source": "/insights/rss.xml", "destination": "/rss.xml", "permanent": true }
   ],
   "headers": [
     {
@@ -46,6 +56,13 @@
       "source": "/llms.txt",
       "headers": [
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/rss.xml",
+      "headers": [
+        { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
     }

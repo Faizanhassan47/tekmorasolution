@@ -1,8 +1,12 @@
-﻿export interface InsightArticle {
+﻿import { INSIGHTS_PACK } from './insightsPack';
+
+export interface InsightArticle {
   slug: string;
   number: string;
   category: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   tagline: string;
   summary: string;
   readingTime: string;
@@ -13,28 +17,38 @@
     heading: string;
     paragraphs: string[];
     callout?: string;
+    table?: {
+      headers: string[];
+      rows: string[][];
+    };
+  }[];
+  faqs?: {
+    question: string;
+    answer: string;
   }[];
   relatedServiceSlugs: string[];
   relatedProjectSlugs: string[];
+  relatedIndustrySlugs?: string[];
 }
 
-export const INSIGHTS_DATA: InsightArticle[] = [
+const CORE_INSIGHTS: InsightArticle[] = [
   {
     slug: 'custom-software-vs-off-the-shelf',
     number: '11',
     category: 'Product Decisions',
     title: 'Custom Software vs. Off-the-Shelf Software: When Should a Business Build Its Own System?',
+    seoTitle: 'Custom Software vs Off-the-Shelf | Tekmora',
     tagline: 'A practical decision guide for founders and operators choosing between buying software and building it.',
     summary: 'How to decide whether an off-the-shelf product is enough, or whether your workflow, data, and constraints justify custom software development.',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     publishDate: 'November 8, 2026',
     updatedDate: 'November 8, 2026',
-    author: 'Tekmora Solutions',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'Start with the work, not the tool',
         paragraphs: [
-          'The useful question is not€œShould we build software? It is€œWhat work needs to happen, who does it, and where does the current process break? Off-the-shelf software is often the right answer when the workflow is common and the product already covers most of it.',
+          'The useful question is not "Should we build software?" It is "What work needs to happen, who does it, and where does the current process break?" Off-the-shelf software is often the right answer when the workflow is common and the product already covers most of it.',
           'Custom software becomes relevant when the process itself is part of how the business competes, when people spend too much time moving data between tools, or when an existing product cannot support required permissions, reporting, or integrations without awkward workarounds.'
         ]
       },
@@ -69,12 +83,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '12',
     category: 'SaaS Development',
     title: 'SaaS MVP Checklist: What It Takes to Launch a Usable Product',
+    seoTitle: 'SaaS MVP Checklist for Launch | Tekmora',
+    seoDescription: 'A SaaS MVP checklist covering accounts, permissions, admin tools, billing basics, and the delivery work needed to launch without overbuilding.',
     tagline: 'The foundations a first SaaS release actually needs beyond the core feature idea.',
-    summary: 'SaaS MVP checklist: accounts, permissions, admin tools, and delivery work needed to launch without overbuilding.',
-    readingTime: '8 min read',
+    summary: 'SaaS MVP checklist covering accounts, permissions, admin tools, and the delivery work needed to launch without overbuilding.',
+    readingTime: '2 min read',
     publishDate: 'November 8, 2026',
     updatedDate: 'November 8, 2026',
-    author: 'Tekmora Solutions',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'An MVP is a usable product, not a pitch deck',
@@ -114,12 +130,13 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '13',
     category: 'Internal Tools',
     title: 'How to Plan a Business Dashboard or Internal Management System',
+    seoTitle: 'How to Plan a Business Dashboard | Tekmora',
     tagline: 'A planning checklist for dashboards and internal tools that support real operational work.',
-    summary: 'How to define users, decisions, data sources, and permissions before building an internal dashboard or management system.',
-    readingTime: '7 min read',
+    summary: 'How to define users, decisions, data sources, and permissions before building an internal dashboard or management system for daily operations.',
+    readingTime: '2 min read',
     publishDate: 'November 8, 2026',
     updatedDate: 'November 8, 2026',
-    author: 'Tekmora Solutions',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'Dashboards exist to support decisions',
@@ -155,55 +172,17 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     relatedProjectSlugs: ['ems-employee-management', 'warehouse-grn-automation', 'leoedge-dashboard']
   },
   {
-    slug: 'how-sap-business-one-integrations-connect-operational-applications',
-    number: '01',
-    category: 'SAP Business One & Systems Integration',
-    title: 'SAP Business One Integrations: Connecting Operational Apps to SAP B1',
-    tagline: 'Bridge shop-floor and warehouse apps to SAP Business One without locking the live database.',
-    summary: 'How custom web and mobile apps connect to SAP Business One with Service Layer, DI API, and read-replica patterns without slowing the live ERP.',
-    readingTime: '6 min read',
-    publishDate: 'May 14, 2024',
-    updatedDate: 'August 18, 2024',
-    author: 'Tekmora',
-    sections: [
-      {
-        heading: 'The Operational Gap Around SAP Business One',
-        paragraphs: [
-          'SAP Business One is the financial and operational backbone for many manufacturing, distribution, and commercial enterprises. Standard SAP desktop clients are not built for shop-floor operators wearing industrial gloves, receiving dock workers scanning high-volume pallets, or mobile field engineers.',
-          'When companies give every floor operator a full SAP client, they hit licensing cost, training overhead, and database deadlocks from unoptimized direct table queries.'
-        ]
-      },
-      {
-        heading: 'Architecting an Asynchronous Integration Middleware Layer',
-        paragraphs: [
-          'The most resilient approach to SAP Business One connectivity is an independent Node.js API middleware layer between client applications and the SAP Service Layer or DI API.',
-          'Instead of client applications committing transactions directly to ERP tables, transactions are pushed to an in-memory queue. The middleware validates the payload schema against business rules, verifies ERP object references (such as ItemCode, CardCode, and WhsCode), and commits the transaction using transactional boundaries.',
-          'If ERP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operators touchscreen interface.'
-        ],
-        callout: 'Never execute heavy analytical reporting queries directly against the primary transactional ERP SQL or HANA database. Always route analytics through a synchronized read-replica.'
-      },
-      {
-        heading: 'Preserving Data Integrity with Two-Way Synchronization',
-        paragraphs: [
-          'A reliable integration must handle two-way data movement: extracting master data (SKUs, bill-of-materials, customer tiers) down to operational edge devices, and posting operational records (Goods Receipt POs, Production Issue logs, inventory bin transfers) back to ERP.',
-          'By leveraging change-tracking timestamps and delta-sync endpoints, the system minimizes network payload size and keeps operational terminals responsive even under spotty local network conditions.'
-        ]
-      }
-    ],
-    relatedServiceSlugs: ['sap-business-one-integration', 'warehouse-management-systems', 'enterprise-software-development'],
-    relatedProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'ems-employee-management']
-  },
-  {
     slug: 'how-warehouse-grn-automation-reduces-repetitive-data-entry',
     number: '02',
     category: 'Warehouse & Logistics',
     title: 'Warehouse GRN Automation: Cut Repetitive Receiving Data Entry',
+    seoTitle: 'Warehouse GRN Automation Notes | Tekmora',
     tagline: 'Eliminating receiving dock bottlenecks with automated document parsing and direct PO reconciliation.',
     summary: 'How extracting vendor delivery notes into structured line items can reduce repetitive receiving work and support controlled purchase-order reconciliation.',
-    readingTime: '5 min read',
+    readingTime: '2 min read',
     publishDate: 'June 02, 2024',
     updatedDate: 'July 29, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'The High Cost of Manual Receiving Docks',
@@ -229,7 +208,7 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         callout: 'The effect on receiving time and entry errors depends on document quality, exception volume, ERP rules, and operator review. Establish a baseline and measure the workflow after implementation.'
       }
     ],
-    relatedServiceSlugs: ['warehouse-management-systems', 'sap-business-one-integration'],
+    relatedServiceSlugs: ['warehouse-management-systems', 'integrations-software-engineering'],
     relatedProjectSlugs: ['warehouse-grn-automation', 'sap-b1-production-dashboard']
   },
   {
@@ -237,12 +216,13 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '03',
     category: 'Mobile Engineering',
     title: 'React Native Versus Separate Native Applications for Business Operations',
+    seoTitle: 'React Native vs Native Apps | Tekmora',
     tagline: 'When single-codebase cross-platform mobile development outperforms separate Swift and Kotlin codebases.',
     summary: 'A pragmatic architectural comparison of React Native versus native iOS and Android development for business, field-service, and consumer mobile tools.',
-    readingTime: '7 min read',
+    readingTime: '2 min read',
     publishDate: 'April 19, 2024',
     updatedDate: 'August 10, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'The Historical Dilemma in Mobile Engineering',
@@ -274,12 +254,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '04',
     category: 'Security & Enterprise Architecture',
     title: 'Designing Role-Based Permissions for Enterprise Software',
+    seoTitle: 'Role-Based Permissions Design | Tekmora',
+    seoDescription: 'How to design roles, permissions, and scopes for enterprise software so each team sees only the records and actions their work requires.',
     tagline: 'Structuring granular access control matrices across modules, rows, and operational actions.',
     summary: 'A guide to designing scalable, secure, and maintainable authorization layers for complex multi-department organizations.',
-    readingTime: '6 min read',
+    readingTime: '2 min read',
     publishDate: 'March 28, 2024',
     updatedDate: 'July 15, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'The Fragility of Hardcoded Admin Checks',
@@ -311,12 +293,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '05',
     category: 'Data Engineering & Analytics',
     title: 'How to Build a Dashboard from SQL Server Data',
+    seoTitle: 'SQL Server Dashboard Patterns | Tekmora',
+    seoDescription: 'Practical SQL Server dashboard patterns: read replicas, summary views, caching, and morning exception views that stay fast for operations teams.',
     tagline: 'Live operational KPIs from SQL Server without locking the production database.',
-    summary: 'Practical patterns for SQL Server dashboards: read replicas, materialized views, and caching so plant and ops monitors stay fast.',
-    readingTime: '6 min read',
+    summary: 'Practical patterns for SQL Server dashboards: read replicas, materialized views, and caching so plant and operations monitors stay fast.',
+    readingTime: '2 min read',
     publishDate: 'February 12, 2024',
     updatedDate: 'June 20, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'The Challenge of Live SQL Server Dashboards',
@@ -338,9 +322,17 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         paragraphs: [
           'Effective indexing on composite keys (such as `ShiftDate`, `LineID`, and `StatusCode`) ensures that dashboard polling queries execute via fast index seeks rather than costly full-table scans.'
         ]
+      },
+      {
+        heading: 'What operations teams should see each morning',
+        paragraphs: [
+          'A useful dashboard starts with the few numbers a manager acts on: open orders, blocked receiving, overdue approvals, and exceptions that need a person today. Extra charts can wait until those signals are trusted.',
+          'Show the refresh time, the source of each figure, and a path from the summary into the record that needs attention. If staff still export the same report into a spreadsheet, the dashboard is not yet supporting the daily workflow.',
+          'Keep production queries off the live transactional database. A morning dashboard can read from a replica or a prepared summary table, then let managers open the underlying order, stock, or approval record when a number looks wrong. That pattern keeps the plant system responsive while still giving operations a reliable start-of-day view. Review the same screen with the people who use it each morning and remove figures that never change a decision.'
+        ]
       }
     ],
-    relatedServiceSlugs: ['enterprise-software-development', 'sap-business-one-integration'],
+    relatedServiceSlugs: ['enterprise-software-development', 'internal-tools-dashboards'],
     relatedProjectSlugs: ['sap-b1-production-dashboard', 'ems-employee-management', 'citi-books-platform']
   },
   {
@@ -348,12 +340,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '06',
     category: 'Architecture & UX',
     title: 'Common Mistakes in Internal Business Software',
+    seoTitle: 'Internal Business Software Mistakes | Tekmora',
+    seoDescription: 'Common mistakes in internal business software, from extra clicks and cryptic errors to missing status history, permissions, and offline handling.',
     tagline: 'Why internal tools fail their users and how to design software that employees actually rely on.',
-    summary: 'An exploration of common UX and architectural missteps in internal enterprise tools—from excessive clicks to hidden errors.',
-    readingTime: '5 min read',
+    summary: 'Common design and workflow mistakes in internal business software, from extra clicks and cryptic errors to missing offline handling.',
+    readingTime: '2 min read',
     publishDate: 'January 25, 2024',
     updatedDate: 'May 30, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'Treating Internal Tools as Second-Class Citizens',
@@ -370,6 +364,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
           '4. Poor Contrast and Microscopic Fonts: Internal tools used under factory lighting or on warehouse docks need bold typography and high-contrast styling.',
           '5. No Offline State: Crashing when a local network connection flickers for three seconds.'
         ]
+      },
+      {
+        heading: 'How to correct the usual failure pattern',
+        paragraphs: [
+          'Start with the tasks people repeat every day and count the clicks, waits, and copy-paste steps. Those observations usually show whether the problem is interface design, missing permissions, or a process that was never agreed.',
+          'Give operators a short path for the common case, clear errors, and keyboard-friendly entry. Then test the same flow on the devices and lighting conditions where the software will actually be used.',
+          'Internal tools also fail when status is hidden. Staff need to see whether a record is draft, waiting for approval, posted, or rejected, and who last changed it. Without that, people keep side spreadsheets because the official system does not show the real state of the work. A short status history is often more useful than another decorative dashboard widget. Supervisors should be able to filter waiting work without exporting the list. That one filter often removes the daily status meeting spreadsheet.'
+        ]
       }
     ],
     relatedServiceSlugs: ['enterprise-software-development', 'web-application-development'],
@@ -380,12 +382,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '07',
     category: 'Process Engineering',
     title: 'Preparing an Existing Workflow for Automation',
+    seoTitle: 'Prepare a Workflow for Automation | Tekmora',
+    seoDescription: 'How to audit a manual workflow, document exceptions, assign owners, and define success measures before any software automation work starts.',
     tagline: 'How to clarify business rules, eliminate edge-case ambiguities, and ensure successful software rollout.',
-    summary: 'Before writing code, businesses must audit manual processes. Here is how to structure operational workflows for reliable automation.',
-    readingTime: '5 min read',
+    summary: 'How to audit a manual workflow, document exceptions, and define success measures before software automation work starts.',
+    readingTime: '2 min read',
     publishDate: 'December 10, 2023',
     updatedDate: 'April 14, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'Automating a Broken Process Produces Automated Chaos',
@@ -402,6 +406,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
           '3. Eliminate Redundant Handoffs: Where does information get copied from one document to another needlessly?',
           '4. Define Success Metrics: How will we measure success (e.g., turnaround time, error rate reduction, cost savings)?'
         ]
+      },
+      {
+        heading: 'Document exceptions before writing rules',
+        paragraphs: [
+          'Most automation failures come from exceptions that staff currently handle informally: a missing purchase-order line, a partial delivery, a late approval, or a record that arrives in the wrong format. Write those cases down with the person who decides what happens next.',
+          'A first release can automate the standard path and route exceptions to a review queue. That is more reliable than encoding guesswork for every rare case on day one.',
+          'Agree the owner of each decision before build starts. If purchasing, warehouse, and finance all believe they approve the same exception, the software will stall at the first real case. A simple responsibility list is often more valuable than another screen mockup. Walk one real transaction from trigger to close and note every handoff, delay, and copied field before any automation rule is written. Keep that walkthrough with the scope so later changes stay tied to the actual process. Review it again after the first week of live use and correct any rule that staff still bypass.'
+        ]
       }
     ],
     relatedServiceSlugs: ['enterprise-software-development', 'warehouse-management-systems'],
@@ -412,12 +424,13 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '08',
     category: 'Mobile Engineering',
     title: 'Planning Offline Workflows for Field-Service Applications',
+    seoTitle: 'Offline Field-Service Workflows | Tekmora',
     tagline: 'Engineering deterministic queue syncing, conflict resolution, and local SQLite persistence.',
-    summary: 'Technical strategies for building mobile applications that operate seamlessly in zero-connectivity environments.',
-    readingTime: '7 min read',
+    summary: 'How field-service apps should store jobs offline, sync later, and resolve conflicts when technicians work without a reliable connection.',
+    readingTime: '2 min read',
     publishDate: 'November 18, 2023',
     updatedDate: 'March 22, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'The Reality of Field Connectivity',
@@ -437,6 +450,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         paragraphs: [
           'When multiple technicians or back-office dispatchers edit the same job order, conflicts must be resolved deterministically. By utilizing field-level timestamp diffing and role-based override rules, data is preserved without overwriting critical diagnostic notes.'
         ]
+      },
+      {
+        heading: 'Decisions to make before the first field release',
+        paragraphs: [
+          'Agree which records must be available offline, how long a device can stay unsynced, and who wins when two people edit the same job. Technicians also need a visible sync status so they know whether a completed visit has reached the office.',
+          'Plan photo, signature, and parts capture as part of the same offline path. If those steps only work online, the field workflow still fails in the places where connectivity is weakest.',
+          'Test the offline path on the actual devices technicians carry, including a full shift of queued jobs and a reconnect on a weak signal. The useful measure is whether a completed visit, photos, and notes arrive intact without the technician repeating the work. Dispatch also needs a clear rule for jobs edited in the office while a device is still offline. Show that conflict in the app instead of silently overwriting the technician notes.'
+        ]
       }
     ],
     relatedServiceSlugs: ['mobile-app-development', 'web-application-development'],
@@ -447,12 +468,13 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '09',
     category: 'Commercial Strategy',
     title: 'When a Company Needs Custom Software Instead of Another SaaS Subscription',
+    seoTitle: 'Custom Software Instead of SaaS | Tekmora',
     tagline: 'Evaluating workflow complexity, total cost of ownership, and strategic data ownership.',
-    summary: 'A clear guide for business leaders deciding between commercial SaaS tools and bespoke software development.',
-    readingTime: '6 min read',
+    summary: 'When stacked SaaS subscriptions, duplicate data entry, and rigid workflows make another subscription a poor fit for daily operations.',
+    readingTime: '2 min read',
     publishDate: 'October 05, 2023',
     updatedDate: 'February 10, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'The SaaS Sprawl Dilemma',
@@ -468,6 +490,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
           '3. Fragmented Spreadsheets Everywhere: If your teams use spreadsheets as duct-tape between disparate software tools, you need a unified custom system.',
           '4. Strict Compliance & Data Ownership: When proprietary customer data or manufacturing formulations cannot reside on public third-party multi-tenant servers.'
         ]
+      },
+      {
+        heading: 'This is not the same as buying versus building',
+        paragraphs: [
+          'Off-the-shelf software can still be the right choice when one product covers the daily work. The SaaS question here is narrower: whether another subscription is adding a tool without reducing the manual work between tools.',
+          'Count the subscriptions, the people who only need a few actions, and the spreadsheet bridges that exist because systems do not share data. If those bridges are now the real operating system, a focused custom workflow is often cheaper than another overlapping product.',
+          'Keep the first custom release narrow. Replace the most expensive manual bridge first, such as order-to-stock updates or approval chasing, and leave reporting polish for later. The goal is fewer duplicate entries, not a full replacement of every subscription on day one. After that first bridge is stable, decide which remaining subscriptions still earn their place.'
+        ]
       }
     ],
     relatedServiceSlugs: ['enterprise-software-development', 'web-application-development'],
@@ -478,12 +508,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
     number: '10',
     category: 'Warehouse & Logistics',
     title: 'How to Plan a Warehouse Management System',
+    seoTitle: 'Plan a Warehouse Management System | Tekmora',
+    seoDescription: 'How to plan warehouse layout, receiving, inventory movement, picking, and hardware needs before you build a warehouse management system.',
     tagline: 'A practical blueprint for receiving, bin allocation, pick-pack-ship flows, and inventory accuracy.',
-    summary: 'Key architectural phases and operational requirements when developing a bespoke warehouse management system.',
-    readingTime: '6 min read',
+    summary: 'How to plan warehouse layout, receiving, inventory movement, picking, and hardware needs before building a warehouse management system.',
+    readingTime: '2 min read',
     publishDate: 'September 12, 2023',
     updatedDate: 'January 20, 2024',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'Defining the Physical and Digital Warehouse Topology',
@@ -505,23 +537,72 @@ export const INSIGHTS_DATA: InsightArticle[] = [
         paragraphs: [
           'Choose software architectures that support standard Bluetooth scanners, Android rugged terminals, and networked thermal label printers without locking your operations into proprietary hardware ecosystems.'
         ]
+      },
+      {
+        heading: 'Plan inventory rules before screens',
+        paragraphs: [
+          'Write down how stock is counted, transferred, reserved, and approved. Include who can adjust a quantity, what happens when a received item fails inspection, and which reports the warehouse lead needs before the next shift.',
+          'A first warehouse release can cover receiving, bin location, and one outbound path. Cycle counting and advanced wave picking can follow once the stock record is trusted on the floor.',
+          'Decide how exceptions are handled before go-live: damaged goods, quantity differences, unlabeled pallets, and stock found in the wrong bin. If those cases stay on paper, inventory accuracy will drift even if the happy-path screens look complete. Assign who can correct a quantity and who must approve that correction before stock is trusted again. Review those exception rules with floor staff before the first live receiving day, then adjust the screens if the paper path is still faster.'
+        ]
       }
     ],
-    relatedServiceSlugs: ['warehouse-management-systems', 'sap-business-one-integration'],
+    relatedServiceSlugs: ['warehouse-management-systems', 'internal-tools-dashboards'],
     relatedProjectSlugs: ['warehouse-grn-automation', 'sap-b1-production-dashboard']
+  },
+  {
+    slug: 'how-sap-business-one-integrations-connect-operational-applications',
+    number: '01',
+    category: 'SAP Business One & Systems Integration',
+    title: 'SAP Business One Integrations: Connecting Operational Apps to SAP B1',
+    seoTitle: 'SAP Business One Integrations | Tekmora',
+    tagline: 'Bridge shop-floor and warehouse apps to SAP Business One without locking the live database.',
+    summary: 'How custom web and mobile apps connect to SAP Business One with Service Layer, DI API, and read-replica patterns without slowing the live ERP.',
+    readingTime: '2 min read',
+    publishDate: 'May 14, 2024',
+    updatedDate: 'August 18, 2024',
+    author: 'Tekmora Solutions Team',
+    sections: [
+      {
+        heading: 'The Operational Gap Around SAP Business One',
+        paragraphs: [
+          'SAP Business One is the financial and operational backbone for many manufacturing, distribution, and commercial enterprises. Standard SAP desktop clients are not built for shop-floor operators wearing industrial gloves, receiving dock workers scanning high-volume pallets, or mobile field engineers.',
+          'When companies give every floor operator a full SAP client, they hit licensing cost, training overhead, and database deadlocks from unoptimized direct table queries.'
+        ]
+      },
+      {
+        heading: 'Architecting an Asynchronous Integration Middleware Layer',
+        paragraphs: [
+          'The most resilient approach to SAP Business One connectivity is an independent Node.js API middleware layer between client applications and the SAP Service Layer or DI API.',
+          'Instead of client applications committing transactions directly to ERP tables, transactions are pushed to an in-memory queue. The middleware validates the payload schema against business rules, verifies ERP object references (such as ItemCode, CardCode, and WhsCode), and commits the transaction using transactional boundaries.',
+          'If ERP returns a transient lock or temporary service unavailability, the queue manages exponential backoff retries without freezing the operators touchscreen interface.'
+        ],
+        callout: 'Never execute heavy analytical reporting queries directly against the primary transactional ERP SQL or HANA database. Always route analytics through a synchronized read-replica.'
+      },
+      {
+        heading: 'Preserving Data Integrity with Two-Way Synchronization',
+        paragraphs: [
+          'A reliable integration must handle two-way data movement: extracting master data (SKUs, bill-of-materials, customer tiers) down to operational edge devices, and posting operational records (Goods Receipt POs, Production Issue logs, inventory bin transfers) back to ERP.',
+          'By leveraging change-tracking timestamps and delta-sync endpoints, the system minimizes network payload size and keeps operational terminals responsive even under spotty local network conditions.'
+        ]
+      }
+    ],
+    relatedServiceSlugs: ['sap-business-one-integration', 'warehouse-management-systems', 'enterprise-software-development'],
+    relatedProjectSlugs: ['sap-b1-production-dashboard', 'warehouse-grn-automation', 'ems-employee-management']
   },
   {
     slug: 'how-to-evaluate-a-software-company-without-public-reviews',
     number: '14',
     category: 'Buying Software',
     title: 'How to Evaluate a Software Company Without Public Reviews',
+    seoTitle: 'Evaluate a Software Partner | Tekmora',
     tagline: 'Practical signals that matter when a newer firm has case studies and process clarity, but not a long review stack yet.',
     summary:
-      'A factual checklist for buyers evaluating custom software partners when public testimonials are limited: case studies, technical decisions, ownership, communication, and scope discipline.',
-    readingTime: '5 min read',
+      'A buyer checklist for evaluating a software partner when public reviews are limited: case studies, technical decisions, ownership, and scope discipline.',
+    readingTime: '2 min read',
     publishDate: 'November 16, 2026',
     updatedDate: 'November 16, 2026',
-    author: 'Tekmora',
+    author: 'Tekmora Solutions Team',
     sections: [
       {
         heading: 'Public reviews are useful, not required',
@@ -554,12 +635,14 @@ export const INSIGHTS_DATA: InsightArticle[] = [
       {
         heading: 'What to avoid',
         paragraphs: [
-          'Do not treat invented testimonials, unverified percentage gains, or vague€œtrusted by many companies claims as proof.',
-          'Prefer concrete operating context—warehouse receiving, ERP-connected workflows, dashboards, offline field apps—over generic marketing language.'
+          'Do not treat invented testimonials, unverified percentage gains, or vague "trusted by many companies" claims as proof.',
+          'Prefer concrete operating context—warehouse receiving, connected workflows, dashboards, offline field apps—over generic marketing language.'
         ]
       }
     ],
-    relatedServiceSlugs: ['custom-software-development', 'warehouse-management-systems', 'erp-operations-software'],
+    relatedServiceSlugs: ['custom-software-development', 'warehouse-management-systems', 'internal-tools-dashboards'],
     relatedProjectSlugs: ['warehouse-grn-automation', 'ems-employee-management', 'sap-b1-production-dashboard']
   }
 ];
+
+export const INSIGHTS_DATA: InsightArticle[] = [...INSIGHTS_PACK, ...CORE_INSIGHTS];

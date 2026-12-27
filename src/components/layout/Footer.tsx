@@ -8,7 +8,7 @@ import './Footer.css';
 
 const SERVICES = [
   { label: 'Custom Software', to: '/services/custom-software-development' },
-  { label: 'ERP & Operations', to: '/services/erp-operations-software' },
+  { label: 'Operations Software', to: '/services/erp-operations-software' },
   { label: 'Warehouse Software', to: '/services/warehouse-management-systems' },
   { label: 'Web Development', to: '/services/web-application-development' },
   { label: 'Mobile Apps', to: '/services/mobile-app-development' },

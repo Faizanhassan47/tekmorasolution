@@ -169,8 +169,8 @@ const CAPABILITY_GROUPS = [
     text: 'Operational systems that centralize workflows, inventory, approvals, and reporting.',
     links: [
       { label: 'Warehouse & GRN', to: '/services/warehouse-management-systems' },
-      { label: 'SAP Business One', to: '/services/sap-business-one-integration' },
-      { label: 'ERP & Operations', to: '/services/erp-operations-software' },
+      { label: 'System Integrations', to: '/services/sap-business-one-integration' },
+      { label: 'Operations Software', to: '/services/erp-operations-software' },
       { label: 'Dashboards & Tools', to: '/services/internal-tools-dashboards' }
     ]
   },
@@ -195,7 +195,7 @@ const CAPABILITY_GROUPS = [
 ] as const;
 
 const INDUSTRIES = [
-  { label: 'Manufacturing', to: '/industries/manufacturing', text: 'Production visibility and ERP-connected plant workflows.' },
+  { label: 'Manufacturing', to: '/industries/manufacturing', text: 'Production visibility and plant-floor workflow tracking.' },
   { label: 'Warehouse & Logistics', to: '/industries/warehouse-logistics', text: 'Receiving, inventory accuracy, and dock-to-stock processes.' },
   { label: 'Field Services', to: '/industries/field-services', text: 'Offline-capable job apps for remote maintenance work.' },
   { label: 'Ecommerce', to: '/industries/ecommerce', text: 'Storefronts and operational connections around online sales.' }
@@ -220,19 +220,19 @@ const PROCESS = [
 
 const INSIGHTS = [
   {
-    title: 'Evaluate a software company without public reviews',
-    href: '/insights/how-to-evaluate-a-software-company-without-public-reviews',
-    text: 'What to ask when case studies and process matter more than star ratings.'
+    title: 'Cut repeated data entry during warehouse receiving',
+    href: '/insights/cut-repeated-data-entry-warehouse-receiving',
+    text: 'Capture dock counts once, match purchase orders faster, and keep exceptions on the receiving record.'
   },
   {
-    title: 'SAP Business One integrations for operational apps',
-    href: '/insights/how-sap-business-one-integrations-connect-operational-applications',
-    text: 'Service Layer, DI API, and patterns that keep the live ERP responsive.'
+    title: 'What an operations dashboard should show every morning',
+    href: '/insights/what-an-operations-dashboard-should-show-every-morning',
+    text: 'Put today’s work, blockers, and exceptions where managers can act before 10:00 AM.'
   },
   {
-    title: 'How to build a dashboard from SQL Server data',
-    href: '/insights/building-operational-dashboards-with-sql-server-data',
-    text: 'Read replicas, views, and caching for live operational monitors.'
+    title: 'When a spreadsheet stops being enough for daily operations',
+    href: '/insights/when-a-spreadsheet-stops-being-enough-for-daily-operations',
+    text: 'Spot the warning signs and move one core workflow into a focused internal tool.'
   }
 ] as const;
 
@@ -257,8 +257,8 @@ export const HomePage: React.FC = () => {
   return (
     <main className="home-page corp-home" id="main-content">
       <SEOHead
-        title="Tekmora Solutions | Warehouse Automation & SAP B1 Integration"
-        description="Tekmora Solutions: warehouse GRN automation, SAP Business One integrations, and custom software for operations teams. www.tekmorasolution.com"
+        title="Tekmora Solutions | Warehouse and Operations Software"
+        description="Tekmora Solutions designs custom software for warehouse receiving, inventory visibility, operations dashboards, and field-service workflows."
         canonical="https://www.tekmorasolution.com/"
         jsonLd={buildFaqSchema(VISIBLE_HOME_FAQS)}
       />
@@ -268,11 +268,6 @@ export const HomePage: React.FC = () => {
         <div className="home-hero-glow" aria-hidden="true" />
 
         <div className="container home-hero-center">
-          <Enter delay={0.05}>
-            <p className="home-hero-brand" aria-label="Tekmora Solutions">
-              tekmora<span>.</span>
-            </p>
-          </Enter>
           <Enter delay={0.16}>
             <h1>
               Custom software development company for{' '}
@@ -281,7 +276,7 @@ export const HomePage: React.FC = () => {
           </Enter>
           <Enter delay={0.28}>
             <p className="home-hero-lede">
-              Tekmora Solutions designs and builds warehouse receiving workflows, SAP Business One operational integrations, and business systems around how organisations actually work from dock floors and plant dashboards to field apps and SaaS platforms.
+              Tekmora Solutions designs and builds warehouse receiving workflows, operational integrations, and business systems around how organisations actually work: from dock floors and plant dashboards to field apps and SaaS platforms.
             </p>
           </Enter>
           <Enter delay={0.38}>
@@ -310,7 +305,7 @@ export const HomePage: React.FC = () => {
           </Enter>
         </div>
 
-        <div className="home-hero-rail" aria-hidden="true">
+        <div className="home-hero-rail">
           <div className="home-hero-rail-track">
             <figure className="home-hero-shot home-hero-shot--tall">
               <Parallax strength={36}>
@@ -318,7 +313,7 @@ export const HomePage: React.FC = () => {
                   src="/images/marketing/hero/software-workspace-editorial-960.webp"
                   srcSet="/images/marketing/hero/software-workspace-editorial-640.webp 640w, /images/marketing/hero/software-workspace-editorial-960.webp 960w, /images/marketing/hero/software-workspace-editorial.webp 1200w"
                   sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
-                  alt=""
+                  alt="Developer workspace used for custom software engineering"
                   width={960}
                   height={720}
                   fetchPriority="high"
@@ -332,7 +327,7 @@ export const HomePage: React.FC = () => {
                   src="/images/marketing/hero/engineering-team-collaboration-960.webp"
                   srcSet="/images/marketing/hero/engineering-team-collaboration-640.webp 640w, /images/marketing/hero/engineering-team-collaboration-960.webp 960w, /images/marketing/hero/engineering-team-collaboration.webp 1200w"
                   sizes="(max-width: 640px) 58vw, (max-width: 1100px) 34vw, 380px"
-                  alt=""
+                  alt="Engineering team collaborating on a software project"
                   width={960}
                   height={720}
                   loading="lazy"
@@ -346,7 +341,7 @@ export const HomePage: React.FC = () => {
                   src="/images/marketing/hero/team-workspace-natural-light-960.webp"
                   srcSet="/images/marketing/hero/team-workspace-natural-light-640.webp 640w, /images/marketing/hero/team-workspace-natural-light-960.webp 960w, /images/marketing/hero/team-workspace-natural-light.webp 1200w"
                   sizes="(max-width: 640px) 58vw, (max-width: 1100px) 30vw, 320px"
-                  alt=""
+                  alt="Team workspace in natural light during product work"
                   width={960}
                   height={720}
                   loading="lazy"
@@ -460,7 +455,7 @@ export const HomePage: React.FC = () => {
               <p className="corp-kicker">Trust signals</p>
               <h2>What delivery looks like in practice.</h2>
               <p className="section-lede">
-                Short notes drawn from shipped project write-ups not invented star ratings.
+                Short notes drawn from shipped project write-ups, not invented star ratings.
               </p>
             </div>
           </div>
@@ -503,7 +498,7 @@ export const HomePage: React.FC = () => {
               <p className="corp-kicker">Engagement models</p>
               <h2>How teams usually work with us.</h2>
               <p className="section-lede">
-                Fixed-scope projects, ongoing retainers, and white-label capacity for agencies pick the model that matches the work.
+                Fixed-scope projects, ongoing retainers, and white-label capacity for agencies. Pick the model that matches the work.
               </p>
             </div>
             <Link to="/agency-partners" className="corp-text-link">

@@ -2,6 +2,8 @@
   slug: string;
   number: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   tagline: string;
   heroHeadline: string;
   overview: string;
@@ -30,6 +32,8 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: 'manufacturing',
     number: '01',
     title: 'Manufacturing & Industrial Operations',
+    seoTitle: 'Manufacturing Software for Plants | Tekmora',
+    seoDescription: 'Custom manufacturing software for shop-floor visibility, production orders, machine status, and shift reporting used during daily operations.',
     tagline: 'Connect factory floors, machine telemetry, and ERP production orders in real time.',
     heroHeadline: 'REAL-TIME SOFTWARE FOR MANUFACTURING & SHOP-FLOOR OPERATIONS.',
     overview: 'Modern manufacturing facilities cannot afford information gaps between shop-floor machinery and executive ERP databases. Tekmora builds custom manufacturing intelligence systems, live production telemetry dashboards, and machine uptime trackers that connect directly with ERP and industrial databases.',
@@ -83,6 +87,8 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: 'warehouse-logistics',
     number: '02',
     title: 'Warehouse & Logistics Operations',
+    seoTitle: 'Warehouse and Logistics Software | Tekmora',
+    seoDescription: 'Warehouse and logistics software for receiving, GRN checks, inventory accuracy, batch tracking, and dock-to-stock workflows connected to existing systems.',
     tagline: 'Automate receiving, purchase-order reconciliation, and batch tracking from dock to bin.',
     heroHeadline: 'STREAMLINED WORKFLOWS FOR HIGH-THROUGHPUT WAREHOUSES.',
     overview: 'Receiving docks and distribution centers frequently suffer from manual paperwork bottlenecks, SKU transposition errors, and delayed ERP stock commits. Tekmora builds custom receiving automation, OCR document parsing pipelines, and barcode-driven inventory platforms.',
@@ -136,6 +142,8 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: 'field-services',
     number: '03',
     title: 'Field Services & Dispatch Operations',
+    seoTitle: 'Field Service Software | Tekmora',
+    seoDescription: 'Field-service software for offline job capture, dispatch, digital work orders, photo evidence, and customer sign-off away from a desk.',
     tagline: 'Equip technicians with offline-resilient mobile tools, instant dispatching, and digital work orders.',
     heroHeadline: 'OFFLINE-FIRST MOBILE SOFTWARE FOR FIELD ENGINEERING & SERVICE.',
     overview: 'Field technicians operate in low-connectivity basements, remote industrial facilities, and demanding job sites. Tekmora builds React Native mobile applications equipped with offline SQLite persistence, GPS job dispatching, photo evidence capture, and instant customer sign-offs.',
@@ -189,6 +197,8 @@ export const INDUSTRIES_DATA: IndustryDetail[] = [
     slug: 'ecommerce',
     number: '04',
     title: 'E-Commerce & Digital Retail',
+    seoTitle: 'Ecommerce Software Development | Tekmora',
+    seoDescription: 'Ecommerce software and storefront development for catalog browsing, checkout, inventory connections, and maintainable operations around online sales.',
     tagline: 'High-speed custom storefronts, bespoke inventory management, and conversion-focused architectures.',
     heroHeadline: 'HIGH-PERFORMANCE E-COMMERCE FOR SCALING RETAIL BRANDS.',
     overview: 'Standard e-commerce templates can accumulate plugins, slow checkout paths, and rigid inventory models. Tekmora builds custom MERN and Next.js e-commerce platforms and WooCommerce systems with performance budgets, dynamic product routing, and administrative workflows selected for the stores needs.',

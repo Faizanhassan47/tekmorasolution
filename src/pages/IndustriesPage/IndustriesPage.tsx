@@ -24,8 +24,7 @@ export const IndustriesPage: React.FC = () => {
           </div>
 
           <h1 className="industries-title font-display">
-            SOFTWARE FOR<br />
-            <span className="italic-accent">SPECIALIZED INDUSTRIES.</span>
+            Software for specialized industries.
           </h1>
 
           <p className="industries-lead">

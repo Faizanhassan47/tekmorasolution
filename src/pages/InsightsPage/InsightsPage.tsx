@@ -21,8 +21,24 @@ export const InsightsPage: React.FC = () => {
     <main className="insights-page" id="main-content">
       <SEOHead
         title="Engineering Insights & Architecture Notes | Tekmora"
-        description="Practical notes on warehouse software, SAP Business One integration, architecture, and operational systems from Tekmora Solutions."
+        description="Practical notes on warehouse software, operations dashboards, architecture, and custom business systems from Tekmora Solutions."
         canonical="https://www.tekmorasolution.com/insights"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': ['CollectionPage', 'Blog'],
+          '@id': 'https://www.tekmorasolution.com/insights#blog',
+          name: 'Tekmora Solutions Insights',
+          description: 'Practical notes on warehouse software, operations dashboards, architecture, and custom business systems.',
+          url: 'https://www.tekmorasolution.com/insights',
+          inLanguage: 'en-US',
+          blogPost: INSIGHTS_DATA.map(article => ({
+            '@type': 'BlogPosting',
+            headline: article.title,
+            url: `https://www.tekmorasolution.com/insights/${article.slug}`,
+            datePublished: article.publishDate,
+            author: { '@type': 'Organization', name: 'Tekmora Solutions' }
+          }))
+        }}
       />
 
       <section className="ip-hero">

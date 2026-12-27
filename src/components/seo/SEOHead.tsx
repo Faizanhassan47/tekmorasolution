@@ -11,6 +11,30 @@ interface SEOProps {
   robots?: string;
 }
 
+const SITE_URL = 'https://www.tekmorasolution.com';
+
+const formatBreadcrumbName = (part: string) =>
+  part.replace(/-/g, ' ').replace(/\b\w/g, character => character.toUpperCase());
+
+const buildBreadcrumbSchema = (canonical: string) => {
+  const pathname = new URL(canonical, SITE_URL).pathname;
+  const parts = pathname.split('/').filter(Boolean);
+  if (parts.length === 0) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+      ...parts.map((part, index) => ({
+        '@type': 'ListItem',
+        position: index + 2,
+        name: formatBreadcrumbName(part),
+        item: `${SITE_URL}/${parts.slice(0, index + 1).join('/')}`
+      }))
+    ]
+  };
+};
+
 export const SEOHead: React.FC<SEOProps> = ({
   title,
   description,
@@ -115,22 +139,7 @@ export const SEOHead: React.FC<SEOProps> = ({
       }
     };
 
-    const breadcrumbParts = window.location.pathname.split('/').filter(Boolean);
-    const breadcrumbSchema = breadcrumbParts.length > 0
-      ? {
-          '@context': 'https://schema.org',
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.tekmorasolution.com/' },
-            ...breadcrumbParts.map((part, index) => ({
-              '@type': 'ListItem',
-              position: index + 2,
-              name: part.replace(/-/g, ' ').replace(/\b\w/g, character => character.toUpperCase()),
-              item: `https://www.tekmorasolution.com/${breadcrumbParts.slice(0, index + 1).join('/')}`
-            }))
-          ]
-        }
-      : null;
+    const breadcrumbSchema = buildBreadcrumbSchema(currentUrl);
 
     const suppliedSchemas = jsonLd
       ? Array.isArray(jsonLd) ? jsonLd : [jsonLd]
@@ -179,7 +188,16 @@ export const SEOHead: React.FC<SEOProps> = ({
     name: formattedTitle, description, url: currentUrl, inLanguage: 'en-US',
     isPartOf: { '@id': WEBSITE_ID }, about: { '@id': organization['@id'] }
   };
-  const schemas = [organization, website, page, ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [])];
+  const suppliedSchemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const breadcrumbSchema = buildBreadcrumbSchema(currentUrl);
+  const hasBreadcrumbSchema = suppliedSchemas.some(schema => schema['@type'] === 'BreadcrumbList');
+  const schemas = [
+    organization,
+    website,
+    page,
+    ...suppliedSchemas,
+    ...(breadcrumbSchema && !hasBreadcrumbSchema ? [breadcrumbSchema] : [])
+  ];
 
   const schemaScript = (
     <script id="tekmora-schema-jsonld" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas) }} />

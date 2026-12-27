@@ -164,7 +164,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
               {totalResults === 0 ? (
                 <div className="cmd-empty-state font-mono">
                   <p>NO RESULTS MATCHING "{query.toUpperCase()}"</p>
-                  <span>Try searching for 'ERP', 'React Native', 'ERP', or 'Warehouse'.</span>
+                  <span>Try searching for warehouse, dashboard, React Native, or operations.</span>
                 </div>
               ) : (
                 <div className="cmd-results-list">

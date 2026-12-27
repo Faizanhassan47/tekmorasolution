@@ -157,6 +157,11 @@ export const ContactPage: React.FC = () => {
               <p>You do not need a complete specification to start. A clear description of the problem and users is enough.</p>
             </div>
 
+            <div className="contact-next">
+              <h2>How engagements usually start</h2>
+              <p>Most work begins as a fixed-scope project, a retainer, or an agency partnership. The inquiry form includes budget ranges from under $500 through $5,000+, so we can suggest a fitting first release instead of guessing scope.</p>
+            </div>
+
             <ul className="contact-facts">
               <li>
                 <Mail size={16} />

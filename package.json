@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run generate:sitemap && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && npm run prerender && npm run validate:prerender",
-    "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "generate:sitemap": "node scripts/generate-sitemap.mjs && node scripts/generate-insights-rss.mjs",
     "prerender": "node scripts/prerender.mjs",
     "validate:prerender": "node scripts/validate-prerender.mjs",
     "validate:rendered": "node scripts/validate-rendered.mjs",

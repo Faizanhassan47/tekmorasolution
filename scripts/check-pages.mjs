@@ -6,7 +6,7 @@ const paths = [
   '/services/mobile-app-development',
   '/services/saas-engineering-modernization',
   '/services/ui-ux-product-design',
-  '/services/performance-scaling-cloud-devops',
+  '/services/integrations-software-engineering',
   '/insights/custom-software-vs-off-the-shelf',
   '/insights/what-it-takes-to-build-a-saas-mvp',
   '/insights/how-to-plan-a-business-dashboard'

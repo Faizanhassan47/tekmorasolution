@@ -122,6 +122,66 @@
   margin: 0;
 }
 
+.article-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+}
+
+.article-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.article-table th,
+.article-table td {
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.article-table th {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.article-table td {
+  color: var(--text-secondary);
+}
+
+.article-faq-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.article-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.article-faq-item {
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  padding: 1rem 1.15rem;
+}
+
+.article-faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.article-faq-item p {
+  margin: 0.85rem 0 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
 /* Sidebar Rails */
 .insight-sidebar-rail {
   display: flex;

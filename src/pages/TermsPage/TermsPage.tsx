@@ -8,8 +8,8 @@ export const TermsPage: React.FC = () => {
   return (
     <main className="legal-page" id="main-content">
       <SEOHead
-        title="Terms of Service | Tekmora"
-        description="Terms of service, engineering standards, and milestone delivery practices for Tekmora Solutions."
+        title="Terms of Service | Tekmora Solutions"
+        description="Terms of service for Tekmora Solutions, covering engineering standards, milestone delivery, source-code ownership, and project handover."
         canonical="https://www.tekmorasolution.com/terms"
       />
 
