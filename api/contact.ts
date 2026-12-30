@@ -8,6 +8,10 @@ export const setTransportFactoryForTests = (factory: typeof nodemailer.createTra
   if (process.env.NODE_ENV !== 'test') throw new Error('Test transport can only be set in tests.');
   createTransport = factory;
 };
+export const resetMemoryRateLimitForTests = () => {
+  if (process.env.NODE_ENV !== 'test') throw new Error('Test rate limit can only be reset in tests.');
+  memoryHits.clear();
+};
 
 interface ContactPayload {
   name?: string;
@@ -55,13 +59,23 @@ const cleanString = (value: unknown, field: string, max: number, required = fals
   return cleaned;
 };
 
+const memoryHits = new Map<string, { count: number; resetAt: number }>();
+
+const checkMemoryRateLimit = (key: string) => {
+  const now = Date.now();
+  const current = memoryHits.get(key);
+  if (!current || current.resetAt <= now) {
+    memoryHits.set(key, { count: 1, resetAt: now + WINDOW_SECONDS * 1000 });
+    return true;
+  }
+  current.count += 1;
+  return current.count <= LIMIT;
+};
+
 const checkRateLimit = async (key: string) => {
   const url = process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) {
-    if (process.env.NODE_ENV === 'production') throw new Error('RATE_LIMIT_NOT_CONFIGURED');
-    return true;
-  }
+  if (!url || !token) return checkMemoryRateLimit(key);
   const response = await fetch(`${url}/pipeline`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
