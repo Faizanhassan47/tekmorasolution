@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { Readable } from 'node:stream';
 
 process.env.NODE_ENV = 'test';
-const { default: handler, setTransportFactoryForTests } = await import('../../api/contact.ts');
+const { default: handler, setTransportFactoryForTests, resetMemoryRateLimitForTests } = await import('../../api/contact.ts');
 
 const originalFetch = globalThis.fetch;
 const sent: Array<Record<string, unknown>> = [];
@@ -28,6 +28,7 @@ beforeEach(() => {
   delete process.env.UPSTASH_REDIS_REST_TOKEN;
   globalThis.fetch = originalFetch;
   setTransportFactoryForTests(successfulTransport);
+  resetMemoryRateLimitForTests();
 });
 
 afterEach(() => {
@@ -82,12 +83,12 @@ test('fails safely when the distributed rate-limit service is unavailable', asyn
   assert.equal(sent.length, 0);
 });
 
-test('fails safely when production rate-limit configuration is missing', async () => {
+test('still sends mail in production when distributed rate-limit is not configured', async () => {
   process.env.NODE_ENV = 'production';
   const result = await invoke();
-  assert.equal(result.status, 503);
-  assert.deepEqual(result.body, { error: 'Contact service is temporarily unavailable.' });
-  assert.equal(sent.length, 0);
+  assert.equal(result.status, 200);
+  assert.equal(result.body.success, true);
+  assert.equal(sent.length, 2);
 });
 
 test('fails safely when SMTP is not configured', async () => {
