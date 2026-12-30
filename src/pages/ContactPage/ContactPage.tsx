@@ -94,8 +94,7 @@ export const ContactPage: React.FC = () => {
       projectStage: formData.projectStage || 'Not specified',
       budget: formData.budget || 'Not sure yet',
       details: formData.description,
-      _gotcha: formData.website,
-      _subject: `New Project Inquiry: ${formData.need || 'General'} from ${formData.name}`
+      _gotcha: formData.website
     };
 
     try {
