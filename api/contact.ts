@@ -168,42 +168,21 @@ export default async function handler(req: IncomingMessage & { body?: any }, res
     const smtpPass = process.env.SMTP_PASS;
     const fromName = process.env.MAIL_FROM_NAME || 'Tekmora Solutions';
     const fromEmail = process.env.MAIL_FROM_EMAIL || smtpUser;
-    const formspreeId = process.env.FORMSPREE_ENDPOINT_ID || process.env.VITE_FORMSPREE_ENDPOINT_ID;
     const smtpConfigured = Boolean(smtpUser && smtpPass && fromEmail);
 
-    const deliverViaFormspree = async () => {
-      if (!formspreeId) throw new Error('EMAIL_SERVICE_NOT_CONFIGURED');
-      const response = await fetch(`https://formspree.io/f/${formspreeId}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name,
-          email,
-          company,
-          projectType,
-          projectStage,
-          timeline,
-          budget,
-          requestNDA,
-          message: details,
-          _replyto: email,
-          _subject: `[New Inquiry] ${name} (${company}) — ${projectType}`
-        })
-      });
-      if (!response.ok) throw new Error('FORMSPREE_DELIVERY_FAILED');
-    };
+    if (!smtpConfigured) throw new Error('EMAIL_SERVICE_NOT_CONFIGURED');
 
-    if (smtpConfigured) {
-      try {
-        const transporter = createTransport({
-          host: smtpHost,
-          port: smtpPort,
-          secure: smtpPort === 465,
-          auth: {
-            user: smtpUser,
-            pass: smtpPass
-          }
-        });
+    try {
+      const transporter = createTransport({
+        host: smtpHost,
+        port: smtpPort,
+        secure: smtpPort === 465,
+        requireTLS: smtpPort === 587,
+        auth: {
+          user: smtpUser,
+          pass: smtpPass
+        }
+      });
 
         // 1. Admin Notification Email
         const adminMailOptions = {
@@ -383,14 +362,11 @@ export default async function handler(req: IncomingMessage & { body?: any }, res
           transporter.sendMail(adminMailOptions),
           transporter.sendMail(clientThankYouOptions)
         ]);
-      } catch (smtpError) {
-        console.error('SMTP delivery failed; falling back to Formspree', {
-          code: smtpError instanceof Error ? smtpError.message.slice(0, 80) : 'SMTP_ERROR'
-        });
-        await deliverViaFormspree();
-      }
-    } else {
-      await deliverViaFormspree();
+    } catch (smtpError) {
+      console.error('SMTP delivery failed', {
+        code: smtpError instanceof Error ? smtpError.message.slice(0, 80) : 'SMTP_ERROR'
+      });
+      throw new Error('EMAIL_DELIVERY_FAILED');
     }
 
     res.statusCode = 200;
@@ -404,7 +380,7 @@ export default async function handler(req: IncomingMessage & { body?: any }, res
     const validationError = /required|must be|too long|true or false|INVALID_PAYLOAD/.test(message);
     const status = message === 'PAYLOAD_TOO_LARGE' ? 413
       : validationError ? 400
-      : message === 'EMAIL_SERVICE_NOT_CONFIGURED' || message.startsWith('RATE_LIMIT_') || message === 'FORMSPREE_DELIVERY_FAILED'
+      : message === 'EMAIL_SERVICE_NOT_CONFIGURED' || message === 'EMAIL_DELIVERY_FAILED' || message.startsWith('RATE_LIMIT_')
         ? 503
         : 500;
     console.error('Contact API failure', { status, code: message.replace(/[^A-Z0-9_]/gi, '').slice(0, 64) || 'DELIVERY_ERROR' });

@@ -1,7 +1,6 @@
 const optional = (value: string | undefined) => value?.trim() || undefined;
 
 export const env = Object.freeze({
-  formspreeEndpointId: optional(import.meta.env.VITE_FORMSPREE_ENDPOINT_ID) ?? 'mbgjkvrb',
   googleAnalyticsId: optional(import.meta.env.VITE_GA_MEASUREMENT_ID),
   googleTagManagerId: optional(import.meta.env.VITE_GTM_CONTAINER_ID),
   /** Cal.com / Calendly / similar discovery-call URL. When set, Contact shows Schedule a Discovery Call. */
