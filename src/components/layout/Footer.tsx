@@ -50,7 +50,7 @@ export const Footer: React.FC = () => {
         <FadeIn delay={0.08}>
           <div className="footer-grid">
             <div className="footer-brand">
-              <TekmoraLogo height={28} theme="dark" />
+              <TekmoraLogo height={42} theme="dark" />
               <p>
                 Tekmora Solutions builds business systems, digital products, and connected applications designed around how organisations operate.
               </p>

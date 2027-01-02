@@ -1,5 +1,5 @@
 import React from 'react';
-import logo from '../../assets/Logo.png';
+import logo from '../../assets/LogoFull.png';
 
 interface LogoProps {
   className?: string;
@@ -106,19 +106,19 @@ export const TekmoraLogo: React.FC<LogoProps> = ({
   return (
     <span
       className={`tekmora-brand-lockup ${className}`}
-      style={{ display: 'inline-block', position: 'relative', height: displayHeight, aspectRatio: '6.8', overflow: 'hidden' }}
+      style={{ display: 'inline-block', position: 'relative', height: displayHeight, aspectRatio: '6.7', alignSelf: 'flex-start', maxWidth: '100%', overflow: 'hidden' }}
     >
       <img
         src={logo}
         alt="Tekmora Solutions"
         style={{
           position: 'absolute',
-          width: '111%',
+          width: '110%',
           maxWidth: 'none',
           height: 'auto',
-          left: '-5.5%',
+          left: '-5%',
           top: '50%',
-          transform: 'translateY(-53%)',
+          transform: 'translateY(-53.2%)',
           filter: theme === 'dark' ? 'invert(1) hue-rotate(180deg)' : undefined,
         }}
       />
