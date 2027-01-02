@@ -85,7 +85,7 @@ export const TekmoraBadge: React.FC<{
 };
 
 /**
- * Tekmora Solutions wordmark
+ * Tekmora Solution wordmark
  */
 export const TekmoraLogo: React.FC<LogoProps> = ({
   className = '',
@@ -100,23 +100,23 @@ export const TekmoraLogo: React.FC<LogoProps> = ({
     return <TekmoraIcon size={height} className={className} color={textColor} />;
   }
 
-  // The artwork occupies about 40% of the PNG height.
+  // Show x=104..1986 of the 2172px artwork, ending between the N and final S.
   const displayHeight = typeof height === 'number' ? height * 0.85 : height;
 
   return (
     <span
       className={`tekmora-brand-lockup ${className}`}
-      style={{ display: 'inline-block', position: 'relative', height: displayHeight, aspectRatio: '6.7', alignSelf: 'flex-start', maxWidth: '100%', overflow: 'hidden' }}
+      style={{ display: 'inline-block', position: 'relative', height: displayHeight, aspectRatio: '1882 / 300', alignSelf: 'flex-start', maxWidth: '100%', overflow: 'hidden' }}
     >
       <img
         src={logo}
-        alt="Tekmora Solutions"
+        alt="Tekmorasolution"
         style={{
           position: 'absolute',
-          width: '110%',
+          width: '115.41%',
           maxWidth: 'none',
           height: 'auto',
-          left: '-5%',
+          left: '-5.53%',
           top: '50%',
           transform: 'translateY(-53.2%)',
           filter: theme === 'dark' ? 'invert(1) hue-rotate(180deg)' : undefined,
