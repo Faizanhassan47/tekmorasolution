@@ -1,13 +1,13 @@
 // Tekmora Solutions Service Worker (PWA & Offline Resilience)
-const CACHE_NAME = 'tekmora-v2';
+const CACHE_NAME = 'tekmora-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/icon-48.png',
+  '/icon-48.png?v=3',
   '/icon-180.png',
   '/icon-192.png',
   '/icon-512.png',
-  '/favicon.ico',
+  '/favicon.ico?v=3',
   '/manifest.webmanifest'
 ];
 
