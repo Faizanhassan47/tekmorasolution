@@ -71,7 +71,7 @@ export const buildOrganizationSchema = () => ({
   url: 'https://www.tekmorasolution.com',
   logo: {
     '@type': 'ImageObject',
-    url: 'https://www.tekmorasolution.com/brand-icon.svg'
+    url: 'https://www.tekmorasolution.com/icon-512.png'
   },
   image: 'https://www.tekmorasolution.com/og-image-optimized.jpg',
   description:

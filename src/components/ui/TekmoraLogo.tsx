@@ -1,4 +1,5 @@
 import React from 'react';
+import logo from '../../assets/Logo.png';
 
 interface LogoProps {
   className?: string;
@@ -84,7 +85,7 @@ export const TekmoraBadge: React.FC<{
 };
 
 /**
- * Tekmora Full Brand Lockup (tk symbol + tekmora. typography)
+ * Tekmora Solutions wordmark
  */
 export const TekmoraLogo: React.FC<LogoProps> = ({
   className = '',
@@ -95,33 +96,32 @@ export const TekmoraLogo: React.FC<LogoProps> = ({
 }) => {
   const textColor = theme === 'dark' ? '#FFFFFF' : theme === 'light' ? '#0F172A' : 'var(--text-primary)';
 
-  if (variant === 'mark-only') {
+  if (!showWordmark || variant === 'mark-only') {
     return <TekmoraIcon size={height} className={className} color={textColor} />;
   }
 
+  // The artwork occupies about 40% of the PNG height.
+  const displayHeight = typeof height === 'number' ? height * 0.85 : height;
+
   return (
-    <div
-      className={`tekmora-brand-lockup flex items-center gap-2.5 select-none ${className}`}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', color: textColor }}
+    <span
+      className={`tekmora-brand-lockup ${className}`}
+      style={{ display: 'inline-block', position: 'relative', height: displayHeight, aspectRatio: '6.8', overflow: 'hidden' }}
     >
-      <TekmoraIcon size={height} color={textColor} />
-      {showWordmark && (
-        <span
-          className="tekmora-brand-text"
-          style={{
-            fontFamily: '"Poppins", sans-serif',
-            fontSize: typeof height === 'number' ? `${Math.round(height * 0.78)}px` : '1.35rem',
-            fontWeight: 800,
-            letterSpacing: '-0.04em',
-            lineHeight: 1,
-            color: textColor,
-            display: 'inline-flex',
-            alignItems: 'baseline'
-          }}
-        >
-          tekmora<span style={{ color: 'var(--accent-orange)' }}>.</span>
-        </span>
-      )}
-    </div>
+      <img
+        src={logo}
+        alt="Tekmora Solutions"
+        style={{
+          position: 'absolute',
+          width: '111%',
+          maxWidth: 'none',
+          height: 'auto',
+          left: '-5.5%',
+          top: '50%',
+          transform: 'translateY(-53%)',
+          filter: theme === 'dark' ? 'invert(1) hue-rotate(180deg)' : undefined,
+        }}
+      />
+    </span>
   );
 };
